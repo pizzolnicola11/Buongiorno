@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripasso verifica impianti</title>
+<meta name="claude:search" content="Quiz interattivo per ripassare una verifica di impianti elettrici e fotovoltaico, pensato per il telefono. Si risponde a domande a risposta multipla, frasi a completamento ed esercizi di calcolo guidati, con correzione immediata e spiegazione; c'è anche una simulazione di verifica con voto indicativo e un formulario. Banda blu a griglia come un pannello solare, pulsanti color rame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1120);--card:light-dark(#ffffff,#101a2d);--soft:light-dark(#eef2f8,#17233a);
+--ink:light-dark(#0f1726,#e9eef7);--mut:light-dark(#4a5568,#a9b5c8);--line:light-dark(#d6deea,#27365a);
+--cell:#16408f;--cell2:light-dark(#2457b5,#5d8ce3);--cu:light-dark(#b0501a,#f0965a);--cuink:light-dark(#ffffff,#1a0d04);
+--ok:light-dark(#0b7a46,#45d293);--okb:light-dark(#e5f5ec,#0e2a1e);--ko:light-dark(#c0262d,#ff7c7c);--kob:light-dark(#fdeced,#311619);
+--pa:light-dark(#9a5b00,#f3b75a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+header{color:#fff;background:
+linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/42px 42px,
+linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/42px 42px,
+linear-gradient(165deg,#1d4ea6,#0d2a62)}
+header .wrap{display:flex;align-items:center;gap:clamp(12px,3vw,32px);padding-top:clamp(18px,3.5vw,40px);padding-bottom:clamp(18px,3.5vw,40px)}
+.tx{flex:1}
+h1{font:700 clamp(30px,6.6vw,50px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+.sub{margin:8px 0 12px;color:#d6e2ff;max-width:60ch}
+.sline{font-weight:600}
+.strack{height:8px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-top:6px;max-width:420px}
+.strack i{display:block;height:100%;width:0;background:#ffc53d}
+.mod{width:clamp(92px,24vw,230px);flex:none;height:auto}
+.tabs{display:flex;gap:6px;padding-top:14px;padding-bottom:2px}
+.tabs a{flex:1;display:grid;place-items:center;min-height:46px;border-radius:10px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;text-align:center;line-height:1.15;padding:4px 6px}
+.tabs a[aria-current=page]{background:var(--cell);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:4px;scrollbar-width:none}
+.chip{flex:none;min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#app{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding-top:14px;padding-bottom:48px}
+@media(min-width:920px){#app{grid-template-columns:minmax(0,1fr) 310px}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;color:var(--mut);font-size:14px;font-weight:600;margin-bottom:10px}
+.tag{color:var(--cell2)}
+.q{font-size:18px;line-height:1.5;margin:0 0 6px}
+.q.fill{line-height:2.3}
+.ct{font:700 clamp(24px,4.4vw,32px)/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+.ch-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.note{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);line-height:1.4}
+.opt:not(:disabled):hover{border-color:var(--cell2)}
+.opt .L{flex:none;font-weight:700;color:var(--mut)}
+.opt.sm{min-height:44px;padding:9px 12px}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.ko{border-color:var(--ko);background:var(--kob)}
+.opt:disabled{color:var(--ink);opacity:1}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;line-height:1.5}
+.fb.ok{background:var(--okb)}.fb.ko{background:var(--kob)}
+.fb>b:first-child{color:var(--ok)}.fb.ko>b:first-child{color:var(--ko)}
+.warn{color:var(--pa);font-weight:600;margin:8px 0 0}
+select{font-size:16px;min-height:44px;max-width:100%;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);vertical-align:middle}
+select.ok{border-color:var(--ok);background:var(--okb)}select.ko{border-color:var(--ko);background:var(--kob)}
+select:disabled{opacity:1;color:var(--ink)}
+.fix{color:var(--ok);font-weight:700;margin:0 6px}
+.pri{background:var(--cu);color:var(--cuink);border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:700}
+.pri.big{min-height:50px;width:100%;margin-top:14px;font-size:17px}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
+.ghost.wide{width:100%;margin-top:12px}
+.link{background:none;border:0;color:var(--cell2);font-weight:700;text-decoration:underline;padding:4px 0;min-height:36px}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.step{border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.step.good{border-color:var(--ok)}.step.bad{border-color:var(--ko)}
+.sl{font-weight:600;margin-bottom:8px}
+.sl .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:14px;margin-right:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input{width:9.5em;font-size:17px;min-height:46px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft)}
+.row input:disabled{opacity:1;color:var(--ink)}
+.u{font-weight:600;color:var(--mut);min-width:2em}
+.fig{margin:12px 0 0}
+.fig figcaption{font-size:14px;color:var(--mut)}
+.ch{width:100%;max-width:470px;height:auto;display:block;margin-top:4px}
+.ch rect.b0{fill:var(--cell2)}.ch rect.b1{fill:var(--cu)}
+.ch text{fill:var(--ink);font:600 13px Barlow,sans-serif}.ch .ax{fill:var(--mut);font-weight:500}
+.ch line{stroke:var(--mut);stroke-width:1.5}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.nav button{flex:1;max-width:240px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.dot{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.dot.g{background:var(--okb);border-color:var(--ok)}.dot.r{background:var(--kob);border-color:var(--ko)}.dot.p,.dot.h{border-color:var(--pa)}
+.dot.cur{outline:2.5px solid var(--ink);outline-offset:1px}
+aside h2,.sh{font:700 22px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 10px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:44px}
+.pn{font-weight:600}.pv{color:var(--mut);font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.track i{display:block;height:100%;background:var(--ok)}
+.pp{grid-column:1/-1;font-size:14px;color:var(--mut)}
+aside .ghost{margin-top:14px;width:100%}
+.voto{display:flex;align-items:center;gap:16px;margin:4px 0 12px}
+.voto b{font:700 64px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--cu)}
+.voto span{color:var(--mut);font-weight:600}
+.rl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.rrow{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:var(--soft);border:0;border-radius:10px;padding:10px 12px;min-height:44px}
+.rs{flex:none;font-weight:700;font-size:14px;width:5.5em}.rs.g{color:var(--ok)}.rs.r{color:var(--ko)}.rs.p{color:var(--pa)}
+.intro p{font-size:17px}
+#formulario{padding-top:14px;padding-bottom:56px}
+.fs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.fc h2{font:700 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 8px}
+.f{background:var(--soft);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:17px;font-weight:500}
+.fc p{margin:6px 0}
+.fc ul{margin:6px 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:5px 0}
+.hb i{display:block;height:14px;border-radius:4px;background:var(--cell2);width:var(--w)}
+.hb b{text-align:right}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="tx">
+   <h1>Ripasso verifica impianti</h1>
+   <p class="sub">Fotovoltaico, drogaggio, potenza convenzionale, corrente I<sub>b</sub> e cavi interrati: <span id="cnt">86</span> domande ed esercizi presi dagli appunti.</p>
+   <div class="sline" id="score">Scegli un argomento e rispondi: la correzione è immediata.</div>
+   <div class="strack"><i id="sbar"></i></div>
+  </div>
+  <svg class="mod" viewBox="0 0 220 160" aria-hidden="true">
+   <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f66cf"/><stop offset="1" stop-color="#0f3279"/></linearGradient>
+    <pattern id="cells" x="34" y="60" width="37" height="26" patternUnits="userSpaceOnUse">
+     <rect width="35" height="24" rx="2" fill="url(#cg)"/>
+     <path d="M12 0v24M24 0v24" stroke="#c8d6ef" stroke-width=".8" opacity=".75"/>
+    </pattern>
+   </defs>
+   <circle cx="182" cy="34" r="22" fill="#ffc53d"/>
+   <path d="M182 4v6M203 13l4.5-4.5M210 34h7M161 13l-4.5-4.5M154 34h-7" stroke="#ffc53d" stroke-width="4.5" stroke-linecap="round"/>
+   <path d="M44 154 L196 154 L176 140 L30 140Z" fill="#081c45" opacity=".55"/>
+   <g transform="translate(26 0) skewX(-12)">
+    <rect x="22" y="52" width="164" height="94" rx="6" fill="#dfe6ef"/>
+    <rect x="28" y="58" width="152" height="82" rx="2" fill="#0b2559"/>
+    <rect x="34" y="60" width="146" height="78" fill="url(#cells)"/>
+    <path d="M22 54h164" stroke="#fff" stroke-width="2" opacity=".7"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav class="wrap tabs" aria-label="Sezioni">
+ <a href="#allenamento" data-v="train">Allenamento</a>
+ <a href="#simulazione" data-v="sim">Simulazione verifica</a>
+ <a href="#formulario" data-v="form">Formulario</a>
+</nav>
+
+<div class="wrap chips" id="chips" role="group" aria-label="Argomenti"></div>
+<main class="wrap" id="app">
+ <div id="cardbox"></div>
+ <aside id="side"></aside>
+</main>
+
+<section class="wrap" id="formulario" hidden>
+ <div class="fs">
+  <div class="card fc">
+   <h2>Radiazione solare</h2>
+   <div class="hb"><span>Diretta</span><i style="--w:70%"></i><b>70%</b></div>
+   <div class="hb"><span>Assorbita</span><i style="--w:18%"></i><b>18%</b></div>
+   <div class="hb"><span>Diffusa</span><i style="--w:7%"></i><b>7%</b></div>
+   <div class="hb"><span>Riflessa</span><i style="--w:5%"></i><b>5%</b></div>
+   <ul>
+    <li><b>Diretta</b>: arriva a terra senza ostacoli.</li>
+    <li><b>Diffusa</b>: colpisce le molecole dell’atmosfera, viene deviata in tutte le direzioni e poi arriva a terra.</li>
+    <li><b>Riflessa</b>: rimbalza indietro e torna nello spazio.</li>
+    <li><b>Assorbita</b>: trattenuta dalle molecole dell’atmosfera.</li>
+   </ul>
+   <p><b>AM1</b> (Air Mass 1, massa d’aria unitaria): spessore dello strato di atmosfera attraversato dalla radiazione quando il sole è allo zenit.</p>
+  </div>
+  <div class="card fc">
+   <h2>Cella: temperatura, I<sub>sc</sub>, V<sub>oc</sub></h2>
+   <p><b>NOCT</b>: temperatura della cella con T<sub>amb</sub> = 20 °C, H = 800 W/m², vento 1 m/s.</p>
+   <p><b>STC</b>: H = 1000 W/m², T<sub>c</sub> = 25 °C (condizioni di I<sub>sc(STC)</sub> e V<sub>oc(STC)</sub>).</p>
+   <div class="f">T<sub>c</sub> = T<sub>amb</sub> + H·(NOCT − 20)/800</div>
+   <div class="f">I<sub>sc</sub> = H/1000 · [I<sub>sc(STC)</sub> + α·(T<sub>c</sub> − 25)]</div>
+   <div class="f">V<sub>oc</sub> = V<sub>oc(STC)</sub> + A·ln(H/1000) − β·(T<sub>c</sub> − 25)</div>
+   <div class="f">A = M·K<sub>A</sub>·k·T<sub>c</sub>/q</div>
+   <p>M = celle in serie, k = 1,38·10⁻²³, q = 1,6·10⁻¹⁹ C, T<sub>c</sub> in kelvin (+273). α in A/°C (5,123 mA/°C = 5,123·10⁻³ A/°C), β in V/°C.</p>
+   <p>I<sub>sc</sub> dipende soprattutto da H; V<sub>oc</sub> soprattutto da T<sub>c</sub> (più calda → V<sub>oc</sub> più bassa).</p>
+  </div>
+  <div class="card fc">
+   <h2>Drogaggio e giunzione</h2>
+   <ul>
+    <li>Silicio: 4 elettroni di valenza.</li>
+    <li>Fosforo (5 elettroni) → <b>tipo n</b>: un elettrone libero.</li>
+    <li>Boro (3 elettroni) → <b>tipo p</b>: una lacuna.</li>
+    <li>Il materiale drogato resta elettricamente neutro.</li>
+    <li>n + p a contatto → <b>giunzione p-n</b> (si comporta come un diodo); vicino alla giunzione il lato n diventa +, il lato p −.</li>
+    <li>La luce libera elettroni; con un collegamento esterno circolano nel carico. Lato n = polo −, lato p = polo +.</li>
+    <li>Circuito equivalente: generatore di corrente I<sub>pv</sub>, diodo (I<sub>d</sub>), R<sub>p</sub> in parallelo (I<sub>p</sub>), R<sub>s</sub> in serie. Cella tipica 15,6 × 15,6 cm.</li>
+   </ul>
+  </div>
+  <div class="card fc">
+   <h2>Motori e prese</h2>
+   <div class="f">η = P<sub>resa</sub>/P<sub>ass</sub> → P<sub>ass</sub> = P<sub>resa</sub>/η</div>
+   <div class="f">P<sub>c</sub> = N·P<sub>ass</sub>·K<sub>u</sub>·K<sub>c</sub></div>
+   <div class="f">Presa monofase: P<sub>M</sub> = V<sub>n</sub>·I<sub>n</sub>·cosφ, cosφ = 0,9</div>
+   <div class="f">Presa trifase: P<sub>M</sub> = √3·V<sub>n</sub>·I<sub>n</sub>·cosφ, cosφ = 0,8</div>
+   <div class="f">P<sub>c prese</sub> = N·P<sub>M</sub>·K<sub>p</sub></div>
+   <p>K<sub>p</sub> (= K<sub>u</sub>·K<sub>c</sub>): monofase civili 0,05–0,2; trifase o monofase industriali 0,15–0,4.</p>
+   <p>Forni a resistenza: cosφ = 1, K<sub>u</sub> = 1, K<sub>c</sub> = 1. Velocità di sincronismo n = 60·f/p (p = coppie polari).</p>
+  </div>
+  <div class="card fc">
+   <h2>Fattori K<sub>u</sub> e K<sub>c</sub></h2>
+   <table><thead><tr><th>Carico</th><th>K<sub>u</sub></th></tr></thead><tbody>
+    <tr><td>Lampade</td><td>1</td></tr><tr><td>Forni</td><td>1</td></tr>
+    <tr><td>Motori fino a 2 kW</td><td>0,7</td></tr><tr><td>Motori da 2 a 10 kW</td><td>0,75</td></tr><tr><td>Motori oltre 10 kW</td><td>0,8</td></tr>
+   </tbody></table>
+   <table><thead><tr><th>Carico</th><th>K<sub>c</sub></th></tr></thead><tbody>
+    <tr><td>Lampade</td><td>0,8</td></tr><tr><td>Forni</td><td>1</td></tr>
+    <tr><td>Motori fino a 2 kW, fino a 10 motori</td><td>0,6</td></tr><tr><td>Motori fino a 2 kW, fino a 20 motori</td><td>0,5</td></tr>
+    <tr><td>Motori 2–10 kW, fino a 10 motori</td><td>0,7</td></tr><tr><td>Motori 2–10 kW, fino a 50 motori</td><td>0,45</td></tr>
+    <tr><td>Motori oltre 10 kW, fino a 5 motori</td><td>0,8</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card fc">
+   <h2>Potenza specifica S<sub>sp</sub></h2>
+   <div class="f">S = S<sub>sp</sub>·A &nbsp;·&nbsp; P<sub>c</sub> = S·cosφ</div>
+   <p>Si usa quando si sa poco dei carichi. P = S·cosφ, Q = S·senφ, S = √(P² + Q²).</p>
+   <table><thead><tr><th>Tipo di impianto</th><th>VA/m²</th></tr></thead><tbody>
+    <tr><td>Uffici</td><td>70</td></tr><tr><td>Scuole</td><td>50</td></tr><tr><td>Ospedali</td><td>60</td></tr><tr><td>Alberghi</td><td>80</td></tr>
+    <tr><td>Abitazioni</td><td>40</td></tr><tr><td>Centri commerciali</td><td>90</td></tr><tr><td>Officine</td><td>80</td></tr><tr><td>Falegnamerie</td><td>70</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card fc">
+   <h2>Correnti e I<sub>b</sub></h2>
+   <div class="f">I = P/(√3·V·cosφ) = S/(√3·V)</div>
+   <div class="f">cosφ = P/√(P² + Q²)</div>
+   <div class="f">I<sub>r</sub> = I·cosφ &nbsp;·&nbsp; I<sub>x</sub> = I·senφ</div>
+   <div class="f">I<sub>b</sub> = √(ΣI<sub>r</sub>² … ) → I<sub>b</sub> = √(I<sub>r,tot</sub>² + I<sub>x,tot</sub>²), cosφ = I<sub>r,tot</sub>/I<sub>b</sub></div>
+   <div class="f">I<sub>b</sub> = √[(I<sub>1</sub>²·t<sub>1</sub> + I<sub>2</sub>²·t<sub>2</sub> + I<sub>3</sub>²·t<sub>3</sub>)/T]</div>
+   <p>Corrente termicamente equivalente: la corrente costante che in tutto il periodo dissipa la stessa energia (R·I<sub>b</sub>²·T = R·ΣI²·t). Tempi tutti nella stessa unità.</p>
+   <p>Diagramma di carico: tempo in ascissa, potenza in ordinata; l’area è l’energia (kWh).</p>
+  </div>
+  <div class="card fc">
+   <h2>Cavi interrati</h2>
+   <div class="f">I<sub>z</sub> = I<sub>0</sub>·K<sub>1</sub>·K<sub>2</sub>·K<sub>3</sub>·K<sub>4</sub> &nbsp;·&nbsp; verifica: I<sub>b</sub> ≤ I<sub>z</sub></div>
+   <table><thead><tr><th>Fattore</th><th>Riferimento (= 1)</th></tr></thead><tbody>
+    <tr><td>K<sub>1</sub> temperatura del terreno</td><td>20 °C</td></tr>
+    <tr><td>K<sub>2</sub> circuiti vicini</td><td>nessuno</td></tr>
+    <tr><td>K<sub>3</sub> profondità di posa</td><td>0,8 m</td></tr>
+    <tr><td>K<sub>4</sub> resistività termica</td><td>1,5 K·m/W</td></tr>
+   </tbody></table>
+   <p>Dagli esercizi: 15 °C → K<sub>1</sub> = 1,05; 2 circuiti a 0,25 m → K<sub>2</sub> = 0,90; 1 m → K<sub>3</sub> = 0,98; 0,5 m → K<sub>3</sub> = 1,02; 2 K·m/W → K<sub>4</sub> = 0,90.</p>
+   <p>Si interra per cavi MT o di sezione elevata. Posa 61: in tubo o cunicolo sotterraneo; 62: senza tubo protettivo; 63: con protezione meccanica (tegole, coppi, lastre di cemento). Se I<sub>z</sub> &lt; I<sub>b</sub>: sezione maggiore o EPR al posto del PVC.</p>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const R3=Math.sqrt(3),kB=1.38e-23,qe=1.6e-19,KEY='ripasso-impianti-v1';
+const $=s=>document.querySelector(s);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pk=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=(x,d=2)=>{let s=(+x).toFixed(d);if(d>0)s=s.replace(/0+$/,'').replace(/\.$/,'');if(s==='-0')s='0';return s.replace('.',',')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>o==null?null:JSON.parse(JSON.stringify(o));
+const near=(v,a)=>Math.abs(v-a)<=Math.max(Math.abs(a)*0.02,0.005);
+const num=s=>{s=String(s||'').trim().replace(/\s/g,'').replace(/[^\d.,\-eE]/g,'');if(!s)return NaN;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');return parseFloat(s)};
+
+function chart(sg,yu,xu){
+ const W=320,H=150,L=8,R=8,B=24,T=22,tot=sg.reduce((s,x)=>s+x.t,0),mx=Math.max(...sg.map(s=>s.v));
+ let x=L,c=0,o='';
+ sg.forEach((s,i)=>{const w=(W-L-R)*s.t/tot,h=Math.max(3,(H-B-T)*s.v/mx),y=H-B-h;
+  o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" class="b${i%2}"/><text x="${(x+w/2).toFixed(1)}" y="${(y-6).toFixed(1)}" text-anchor="middle">${fmt(s.v)}</text>`;
+  x+=w;c+=s.t;
+  if(i<sg.length-1)o+=`<text x="${x.toFixed(1)}" y="${H-5}" text-anchor="middle" class="ax">${fmt(c)}</text>`});
+ o+=`<text x="${L}" y="${H-5}" class="ax">0</text><text x="${W-R}" y="${H-5}" text-anchor="end" class="ax">${fmt(tot)}</text><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>`;
+ return `<figure class="fig"><figcaption>Diagramma: ${yu=='A'?'corrente I [A]':'potenza P [kW]'} nel tempo t [${xu}]</figcaption><svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagramma a gradini">${o}</svg></figure>`;
+}
+
+/* ---------- generatori di esercizi ---------- */
+function gTc(p){p=p||{noct:pk([42,43,44,45,46,47]),ta:ri(0,35),h:pk([600,700,800,900,1000,1100,1200])};
+ const tc=p.ta+p.h*(p.noct-20)/800;
+ return {x:`Una cella fotovoltaica con <b>NOCT = ${p.noct} °C</b> lavora in un ambiente a <b>${p.ta} °C</b> con irraggiamento <b>H = ${p.h} W/m²</b>. Calcola la temperatura di cella.`,
+ s:[{l:'Temperatura di cella T<sub>c</sub>',a:tc,u:'°C',e:`T<sub>c</sub> = T<sub>amb</sub> + H·(NOCT − 20)/800 = ${p.ta} + ${p.h}·(${p.noct} − 20)/800 = <b>${fmt(tc)} °C</b>`}]}}
+
+function gMod(p){
+ if(!p){const n=pk([36,60,72]);p={n,voc:+(n*0.6077).toFixed(2),isc:pk([8.55,9.1,9.6,10.2]),noct:pk([43,44,45,46,47]),al:pk([4.5,5.123,5.5,6]),be:+(n*0.0019).toFixed(3),ka:1.5,ta:ri(5,40),h:pk([600,700,800,900,1000,1100,1200])}}
+ const tc=p.ta+p.h*(p.noct-20)/800,isc=p.h/1000*(p.isc+p.al/1000*(tc-25)),A=p.n*p.ka*kB*(tc+273)/qe,voc=p.voc+A*Math.log(p.h/1000)-p.be*(tc-25);
+ return {x:`Un modulo è formato da <b>${p.n} celle in serie</b>. Dalla scheda tecnica: V<sub>oc(STC)</sub> = ${fmt(p.voc)} V, I<sub>sc(STC)</sub> = ${fmt(p.isc)} A, NOCT = ${p.noct} °C, α = ${fmt(p.al,3)} mA/°C, β = ${fmt(p.be,3)} V/°C, K<sub>A</sub> = ${fmt(p.ka)}. Il modulo lavora in un ambiente a <b>${p.ta} °C</b> con irraggiamento <b>${p.h} W/m²</b>. Calcola I<sub>sc</sub> e V<sub>oc</sub>.`,
+ s:[{l:'Temperatura di cella T<sub>c</sub>',a:tc,u:'°C',e:`T<sub>c</sub> = ${p.ta} + ${p.h}·(${p.noct} − 20)/800 = <b>${fmt(tc,3)} °C</b>`},
+ {l:'Corrente di cortocircuito I<sub>sc</sub>',a:isc,u:'A',e:`I<sub>sc</sub> = H/1000·[I<sub>sc(STC)</sub> + α·(T<sub>c</sub> − 25)] = ${fmt(p.h/1000)}·[${fmt(p.isc)} + ${fmt(p.al,3)}·10⁻³·(${fmt(tc,3)} − 25)] = <b>${fmt(isc,3)} A</b>. Attenzione: α è in mA/°C, quindi va moltiplicato per 10⁻³.`},
+ {l:'Costante A',a:A,u:'V',e:`A = M·K<sub>A</sub>·k·T<sub>c</sub>/q = ${p.n}·${fmt(p.ka)}·1,38·10⁻²³·(${fmt(tc,3)} + 273)/1,6·10⁻¹⁹ = <b>${fmt(A,3)} V</b>. T<sub>c</sub> va in kelvin.`},
+ {l:'Tensione a vuoto V<sub>oc</sub>',a:voc,u:'V',e:`V<sub>oc</sub> = V<sub>oc(STC)</sub> + A·ln(H/1000) − β·(T<sub>c</sub> − 25) = ${fmt(p.voc)} + ${fmt(A,3)}·ln(${fmt(p.h/1000)}) − ${fmt(p.be,3)}·(${fmt(tc,3)} − 25) = <b>${fmt(voc)} V</b>`}]}}
+
+function gEn(p){
+ if(!p){const t1=ri(2,8),t2=ri(3,10);p={a:[['lavatrice',pk([1.5,2,2.2]),t1],['asciugatrice',pk([1,1.2,1.5]),t2],['forno',pk([2,2.5,3]),24-t1-t2]]}}
+ const E=p.a.map(x=>x[1]*x[2]),tot=E.reduce((s,x)=>s+x,0);
+ return {x:`Nel diagramma di carico di una giornata (24 h) funzionano uno dopo l’altro: ${p.a.map(x=>`<b>${x[0]} ${fmt(x[1])} kW per ${x[2]} h</b>`).join(', ')}. Calcola l’energia consumata.`,
+ ch:chart(p.a.map(x=>({v:x[1],t:x[2]})),'kW','h'),
+ s:[...p.a.map((x,i)=>({l:`Energia ${x[0]}`,a:E[i],u:'kWh',e:`E = P·t = ${fmt(x[1])}·${x[2]} = <b>${fmt(E[i])} kWh</b>: è l’area del rettangolo.`})),
+ {l:'Energia totale',a:tot,u:'kWh',e:`E<sub>tot</sub> = ${E.map(v=>fmt(v)).join(' + ')} = <b>${fmt(tot)} kWh</b>: l’area totale del diagramma, cioè l’energia pagata in bolletta.`}]}}
+
+function gKu(p){
+ p=p||{n1:ri(3,20),p1:pk([0.75,1.1,1.5,2]),n2:ri(2,10),p2:pk([3,4,5.5,7.5,9.2]),nl:ri(6,30),pl:pk([36,58,72])};
+ const kc1=p.n1<=10?0.6:0.5,P1=p.n1*p.p1*0.7*kc1,P2=p.n2*p.p2*0.75*0.7,P3=p.nl*p.pl/1000*0.8,tot=P1+P2+P3;
+ return {x:`Un impianto è formato da <b>${p.n1} motori da ${fmt(p.p1)} kW</b>, <b>${p.n2} motori da ${fmt(p.p2)} kW</b> e <b>${p.nl} lampade da ${p.pl} W</b>. Con le tabelle di K<sub>u</sub> e K<sub>c</sub> calcola la potenza convenzionale (come negli appunti, usa direttamente le potenze di targa).`,
+ s:[{l:`K<sub>c</sub> per ${p.n1} motori fino a 2 kW`,o:['0,6','0,5','0,7','0,45'],a:kc1==0.6?0:1,e:`Motori fino a 2 kW: K<sub>c</sub> = 0,6 fino a 10 motori, 0,5 fino a 20. Qui sono ${p.n1}, quindi <b>${fmt(kc1)}</b>. Il loro K<sub>u</sub> è 0,7.`},
+ {l:`P<sub>c</sub> dei motori da ${fmt(p.p1)} kW`,a:P1,u:'kW',e:`P<sub>c1</sub> = N·P·K<sub>u</sub>·K<sub>c</sub> = ${p.n1}·${fmt(p.p1)}·0,7·${fmt(kc1)} = <b>${fmt(P1,3)} kW</b>`},
+ {l:`P<sub>c</sub> dei motori da ${fmt(p.p2)} kW`,a:P2,u:'kW',e:`Motori da 2 a 10 kW: K<sub>u</sub> = 0,75, K<sub>c</sub> = 0,7 (fino a 10 motori). P<sub>c2</sub> = ${p.n2}·${fmt(p.p2)}·0,75·0,7 = <b>${fmt(P2,3)} kW</b>`},
+ {l:'P<sub>c</sub> delle lampade',a:P3,u:'kW',e:`Lampade: K<sub>u</sub> = 1, K<sub>c</sub> = 0,8. P<sub>c3</sub> = ${p.nl}·${fmt(p.pl/1000,3)}·1·0,8 = <b>${fmt(P3,3)} kW</b>`},
+ {l:'Potenza convenzionale totale',a:tot,u:'kW',e:`P<sub>c</sub> = ${fmt(P1,3)} + ${fmt(P2,3)} + ${fmt(P3,3)} = <b>${fmt(tot)} kW</b>`}]}}
+
+function gPass(p){p=p||{pr:pk([370,550,750,1100,1500,2200]),et:pk([0.72,0.75,0.78,0.81,0.84])};
+ const pa=p.pr/p.et;
+ return {x:`Un motore asincrono trifase ha potenza resa nominale <b>${p.pr} W</b> e rendimento nominale <b>${fmt(p.et)}</b>. Quanto vale la potenza assorbita?`,
+ s:[{l:'Potenza assorbita',a:pa,u:'W',e:`η = P<sub>resa</sub>/P<sub>ass</sub> → P<sub>ass</sub> = P<sub>resa</sub>/η = ${p.pr}/${fmt(p.et)} = <b>${fmt(pa,1)} W</b>. È sempre maggiore della resa: la differenza sono le perdite.`}]}}
+
+function gGrp(p){p=p||{n:ri(2,5),pr:pk([11,15,18.5,22]),et:pk([0.87,0.88,0.9,0.91])};
+ const pa=p.pr/p.et,pc=p.n*pa*0.64;
+ return {x:`Calcola la potenza convenzionale di un gruppo di <b>${p.n} motori asincroni trifase</b> con potenza resa nominale <b>${fmt(p.pr)} kW</b> e rendimento <b>${fmt(p.et)}</b>.`,
+ s:[{l:'Potenza assorbita da un motore',a:pa,u:'kW',e:`P<sub>ass</sub> = P<sub>resa</sub>/η = ${fmt(p.pr)}/${fmt(p.et)} = <b>${fmt(pa,3)} kW</b>`},
+ {l:'K<sub>u</sub> e K<sub>c</sub> dalle tabelle',o:['K<sub>u</sub> = 0,8 e K<sub>c</sub> = 0,8','K<sub>u</sub> = 0,75 e K<sub>c</sub> = 0,7','K<sub>u</sub> = 0,7 e K<sub>c</sub> = 0,6','K<sub>u</sub> = 1 e K<sub>c</sub> = 1'],a:0,e:'Motori oltre 10 kW: K<sub>u</sub> = 0,8; K<sub>c</sub> = 0,8 fino a 5 motori.'},
+ {l:'Potenza convenzionale del gruppo',a:pc,u:'kW',e:`P<sub>c</sub> = N·P<sub>ass</sub>·K<sub>u</sub>·K<sub>c</sub> = ${p.n}·${fmt(pa,3)}·0,8·0,8 = <b>${fmt(pc)} kW</b>`}]}}
+
+function gPT(p){p=p||{n:ri(3,12),i:pk([16,32])};
+ const pm=R3*400*p.i*0.8/1000,a=p.n*pm*0.15,b=p.n*pm*0.4;
+ return {x:`Un impianto ha <b>${p.n} prese trifase da ${p.i} A</b> (400 V). Calcola la potenza convenzionale del gruppo di prese, minima e massima.`,
+ s:[{l:'Potenza massima di una presa P<sub>M</sub>',a:pm,u:'kW',e:`Presa trifase: cosφ = 0,8. P<sub>M</sub> = √3·V<sub>n</sub>·I<sub>n</sub>·cosφ = √3·400·${p.i}·0,8 = ${fmt(pm*1000,0)} W = <b>${fmt(pm,3)} kW</b>`},
+ {l:'P<sub>c</sub> minima (K<sub>p</sub> = 0,15)',a:a,u:'kW',e:`P<sub>c</sub> = N·P<sub>M</sub>·K<sub>p</sub> = ${p.n}·${fmt(pm,3)}·0,15 = <b>${fmt(a)} kW</b>`},
+ {l:'P<sub>c</sub> massima (K<sub>p</sub> = 0,4)',a:b,u:'kW',e:`P<sub>c</sub> = ${p.n}·${fmt(pm,3)}·0,4 = <b>${fmt(b)} kW</b>`}]}}
+
+function gPM(p){p=p||{n:ri(4,15),i:pk([10,16]),kp:pk([0.1,0.15,0.2])};
+ const pm=230*p.i*0.9,pc=p.n*pm*p.kp;
+ return {x:`In un’abitazione ci sono <b>${p.n} prese monofase da ${p.i} A</b> (230 V). Con K<sub>p</sub> = ${fmt(p.kp)}, calcola la potenza convenzionale del gruppo di prese.`,
+ s:[{l:'Potenza massima di una presa P<sub>M</sub>',a:pm,u:'W',e:`Presa monofase: cosφ = 0,9. P<sub>M</sub> = V<sub>n</sub>·I<sub>n</sub>·cosφ = 230·${p.i}·0,9 = <b>${fmt(pm,0)} W</b>`},
+ {l:'P<sub>c</sub> del gruppo di prese',a:pc,u:'W',e:`P<sub>c</sub> = N·P<sub>M</sub>·K<sub>p</sub> = ${p.n}·${fmt(pm,0)}·${fmt(p.kp)} = <b>${fmt(pc,0)} W</b>`}]}}
+
+function gImp(p){
+ if(!p)p={nm:ri(3,10),pr:pk([4,5.5,7.5,9.2]),et:pk([0.84,0.86,0.875,0.89]),cs:pk([0.74,0.78,0.82,0.85]),nf:pk([0,1,2,3]),pf:pk([6,9,12,18]),np:ri(2,6)};
+ const V=R3*400,pa=p.pr/p.et,pcm=p.nm*pa*0.75*0.7,im=pcm*1000/(V*p.cs),sn=Math.sqrt(1-p.cs**2),imr=im*p.cs,imx=im*sn,
+  pcf=p.nf*p.pf,ifo=pcf*1000/V,pM=V*16*0.8/1000,pcp=p.np*pM*0.4,ip=pcp*1000/(V*0.8),ipr=ip*0.8,ipx=ip*0.6,
+  pc=pcm+pcf+pcp,ir=imr+ifo+ipr,ix=imx+ipx,ib=Math.hypot(ir,ix),cf=ir/ib;
+ const s=[{l:'Potenza assorbita da un motore',a:pa,u:'kW',e:`P<sub>ass</sub> = P<sub>resa</sub>/η = ${fmt(p.pr)}/${fmt(p.et,3)} = <b>${fmt(pa,3)} kW</b>`},
+  {l:'P<sub>c</sub> dei motori',a:pcm,u:'kW',e:`Motori da 2 a 10 kW, non più di 10: K<sub>u</sub> = 0,75, K<sub>c</sub> = 0,7. P<sub>c</sub> = N·P<sub>ass</sub>·K<sub>u</sub>·K<sub>c</sub> = ${p.nm}·${fmt(pa,3)}·0,75·0,7 = <b>${fmt(pcm)} kW</b>`},
+  {l:'Corrente dei motori I<sub>M</sub>',a:im,u:'A',e:`I = P<sub>c</sub>/(√3·V·cosφ) = ${fmt(pcm*1000,0)}/(√3·400·${fmt(p.cs)}) = <b>${fmt(im)} A</b>`},
+  {l:'Componente attiva (resistiva) I<sub>M</sub>·cosφ',a:imr,u:'A',e:`${fmt(im)}·${fmt(p.cs)} = <b>${fmt(imr)} A</b>`},
+  {l:'Componente reattiva (induttiva) I<sub>M</sub>·senφ',a:imx,u:'A',e:`senφ = √(1 − ${fmt(p.cs)}²) = ${fmt(sn,3)}, quindi ${fmt(im)}·${fmt(sn,3)} = <b>${fmt(imx)} A</b>`}];
+ if(p.nf)s.push({l:'P<sub>c</sub> dei forni',a:pcf,u:'kW',e:`Forni: K<sub>u</sub> = 1, K<sub>c</sub> = 1. P<sub>c</sub> = ${p.nf}·${fmt(p.pf)}·1·1 = <b>${fmt(pcf)} kW</b>`},
+  {l:'Corrente dei forni',a:ifo,u:'A',e:`cosφ = 1: I = ${fmt(pcf*1000,0)}/(√3·400·1) = <b>${fmt(ifo)} A</b>, tutta attiva (reattiva 0 A).`});
+ s.push({l:'P<sub>c</sub> delle prese',a:pcp,u:'kW',e:`P<sub>M</sub> = √3·400·16·0,8 = ${fmt(pM*1000,0)} W; P<sub>c</sub> = N·P<sub>M</sub>·K<sub>p</sub> = ${p.np}·${fmt(pM,3)}·0,4 = <b>${fmt(pcp)} kW</b>`},
+  {l:'Corrente delle prese',a:ip,u:'A',e:`I = ${fmt(pcp*1000,0)}/(√3·400·0,8) = <b>${fmt(ip)} A</b>; attiva ${fmt(ip)}·0,8 = ${fmt(ipr)} A, reattiva ${fmt(ip)}·0,6 = ${fmt(ipx)} A.`},
+  {l:'Potenza convenzionale dell’impianto',a:pc,u:'kW',e:`P<sub>c</sub> = ${[pcm,pcf,pcp].filter(Boolean).map(v=>fmt(v)).join(' + ')} = <b>${fmt(pc)} kW</b>`},
+  {l:'Corrente di impiego totale I<sub>b</sub>',a:ib,u:'A',e:`I<sub>r</sub> = ${[imr,ifo,ipr].filter(Boolean).map(v=>fmt(v)).join(' + ')} = ${fmt(ir)} A; I<sub>x</sub> = ${fmt(imx)} + ${fmt(ipx)} = ${fmt(ix)} A; I<sub>b</sub> = √(I<sub>r</sub>² + I<sub>x</sub>²) = <b>${fmt(ib,1)} A</b>. Con cosφ diversi le correnti non si sommano direttamente: attive con attive, reattive con reattive.`},
+  {l:'cosφ dell’impianto',a:cf,u:'',e:`cosφ = I<sub>r</sub>/I<sub>b</sub> = ${fmt(ir)}/${fmt(ib,1)} = <b>${fmt(cf,3)}</b>`});
+ return {x:`Un impianto trifase a <b>400 V</b> alimenta: <b>${p.nm} motori asincroni trifase</b> da ${fmt(p.pr)} kW resi ciascuno (η = ${fmt(p.et,3)}, cosφ = ${fmt(p.cs)})${p.nf?`, <b>${p.nf} forn${p.nf>1?'i':'o'} a resistenza</b> da ${fmt(p.pf)} kW ciascuno`:''} e <b>${p.np} prese trifase da 16 A</b> (cosφ = 0,8, K<sub>p</sub> = 0,4). Calcola potenze convenzionali e correnti.`,s}}
+
+const SSP=[['Uffici',70],['Scuole',50],['Ospedali',60],['Alberghi',80],['Abitazioni',40],['Centri commerciali',90],['Officine',80],['Falegnamerie',70]];
+function gSsp(p){p=p||{t:ri(0,7),a:pk([150,200,250,300,400,500,600,800,1000,1200]),c:pk([0.85,0.9,0.95])};
+ const [nm,v]=SSP[p.t],sa=v*p.a/1000,P=sa*p.c,op=[40,50,60,70,80,90];
+ return {x:`Devi stimare la potenza convenzionale di un ambiente adibito a <b>${nm.toLowerCase()}</b> con superficie <b>${p.a} m²</b>. Si ipotizza un rifasamento a cosφ = <b>${fmt(p.c)}</b>.`,
+ s:[{l:`S<sub>sp</sub> per ${nm.toLowerCase()} (dalla tabella)`,o:op.map(x=>x+' VA/m²'),a:op.indexOf(v),e:`Dalla tabella: ${nm.toLowerCase()} → <b>${v} VA/m²</b>`},
+ {l:'Potenza apparente S',a:sa,u:'kVA',e:`S = S<sub>sp</sub>·A = ${v}·${p.a} = ${v*p.a} VA = <b>${fmt(sa)} kVA</b>`},
+ {l:'Potenza convenzionale P<sub>c</sub>',a:P,u:'kW',e:`P<sub>c</sub> = S·cosφ = ${fmt(sa)}·${fmt(p.c)} = <b>${fmt(P)} kW</b>`}]}}
+
+function gApp(p){p=p||{a:ri(6,16)*10,l:pk([600,800,1000,1200,1500]),n10:ri(6,16),n16:ri(1,5),sc:pk([1000,1200,1500,2000])};
+ const sa=40*p.a,Pv=sa*0.9,Pl=p.l*0.8,m10=230*10*0.9,P10=p.n10*m10*0.2,m16=230*16*0.9,P16=p.n16*m16*0.2,tot=Pl+P10+P16+p.sc;
+ return {x:`Un appartamento di <b>${p.a} m²</b> ha: illuminazione per <b>${p.l} W</b>, <b>${p.n10} prese da 10 A</b>, <b>${p.n16} prese da 16 A</b> e uno <b>scaldacqua da ${p.sc} W</b>. Calcola la potenza convenzionale con entrambi i metodi (cosφ = 0,9; prese monofase a 230 V con K<sub>p</sub> = 0,2).`,
+ s:[{l:'Metodo veloce: potenza apparente S',a:sa,u:'VA',e:`Abitazioni: S<sub>sp</sub> = 40 VA/m². S = 40·${p.a} = <b>${sa} VA</b>`},
+ {l:'Metodo veloce: P<sub>c</sub>',a:Pv,u:'W',e:`P<sub>c</sub> = S·cosφ = ${sa}·0,9 = <b>${fmt(Pv,0)} W</b>`},
+ {l:'Metodo preciso: P<sub>c</sub> dell’illuminazione',a:Pl,u:'W',e:`K<sub>u</sub> = 1, K<sub>c</sub> = 0,8: ${p.l}·1·0,8 = <b>${fmt(Pl,0)} W</b>`},
+ {l:'P<sub>c</sub> delle prese da 10 A',a:P10,u:'W',e:`P<sub>M</sub> = 230·10·0,9 = ${fmt(m10,0)} W; P<sub>c</sub> = ${p.n10}·${fmt(m10,0)}·0,2 = <b>${fmt(P10,0)} W</b>`},
+ {l:'P<sub>c</sub> delle prese da 16 A',a:P16,u:'W',e:`P<sub>M</sub> = 230·16·0,9 = ${fmt(m16,0)} W; P<sub>c</sub> = ${p.n16}·${fmt(m16,0)}·0,2 = <b>${fmt(P16,0)} W</b>`},
+ {l:'P<sub>c</sub> dello scaldacqua',a:p.sc,u:'W',e:`K<sub>u</sub> = 1, K<sub>c</sub> = 1: <b>${p.sc} W</b>`},
+ {l:'Metodo preciso: P<sub>c</sub> totale',a:tot,u:'W',e:`${fmt(Pl,0)} + ${fmt(P10,0)} + ${fmt(P16,0)} + ${p.sc} = <b>${fmt(tot,0)} W</b>. Il metodo veloce (${fmt(Pv,0)} W) è solo una stima per quando non si conoscono i carichi.`}]}}
+
+function gIb1(p){p=p||{i1:ri(2,12),t1:ri(1,6),i2:ri(3,20),t2:ri(1,8)};if(p.i1==p.i2)p.i2+=3;
+ const T=p.t1+p.t2,ib=Math.sqrt((p.i1**2*p.t1+p.i2**2*p.t2)/T);
+ return {x:`Un carico assorbe <b>${p.i1} A per ${p.t1} min</b> e poi <b>${p.i2} A per ${p.t2} min</b>; il ciclo si ripete. Calcola la corrente termicamente equivalente.`,
+ ch:chart([{v:p.i1,t:p.t1},{v:p.i2,t:p.t2}],'A','min'),
+ s:[{l:'Durata del ciclo T in secondi',a:T*60,u:'s',e:`T = ${p.t1} + ${p.t2} = ${T} min = <b>${T*60} s</b> (t<sub>1</sub> = ${p.t1*60} s, t<sub>2</sub> = ${p.t2*60} s)`},
+ {l:'Corrente termicamente equivalente I<sub>b</sub>',a:ib,u:'A',e:`I<sub>b</sub> = √[(I<sub>1</sub>²·t<sub>1</sub> + I<sub>2</sub>²·t<sub>2</sub>)/T] = √[(${p.i1}²·${p.t1*60} + ${p.i2}²·${p.t2*60})/${T*60}] = <b>${fmt(ib)} A</b>. La media semplice sarebbe ${fmt((p.i1*p.t1+p.i2*p.t2)/T)} A: I<sub>b</sub> è più alta perché le correnti sono al quadrato.`}]}}
+
+function gE4(p){p=p||{p1:ri(40,90),p2:ri(3,15),q:ri(15,50),T:pk([8,10,12]),t1:pk([2,2.5,3,4])};
+ const t2=p.T-p.t1,c1=p.p1/Math.hypot(p.p1,p.q),c2=p.p2/Math.hypot(p.p2,p.q),i1=p.p1*1000/(R3*400*c1),i2=p.p2*1000/(R3*400*c2),ib=Math.sqrt((i1**2*p.t1+i2**2*t2)/p.T);
+ return {x:`Un carico trifase (V<sub>n</sub> = 400 V) ha potenza reattiva costante <b>Q = ${p.q} kvar</b>. In un ciclo di <b>${p.T} min</b> assorbe <b>P<sub>1</sub> = ${p.p1} kW per ${fmt(p.t1)} min</b> e <b>P<sub>2</sub> = ${p.p2} kW per ${fmt(t2)} min</b>.${p.note||''} Calcola la corrente di impiego termicamente equivalente I<sub>b</sub>.`,
+ ch:chart([{v:p.p1,t:p.t1},{v:p.p2,t:t2}],'kW','min'),
+ s:[{l:'cosφ<sub>1</sub> nel primo periodo',a:c1,u:'',e:`cosφ<sub>1</sub> = P<sub>1</sub>/√(P<sub>1</sub>² + Q²) = ${p.p1}/√(${p.p1}² + ${p.q}²) = <b>${fmt(c1,3)}</b>`},
+ {l:'Corrente I<sub>1</sub>',a:i1,u:'A',e:`I<sub>1</sub> = P<sub>1</sub>/(√3·V·cosφ<sub>1</sub>) = ${p.p1*1000}/(√3·400·${fmt(c1,3)}) = <b>${fmt(i1)} A</b>`},
+ {l:'cosφ<sub>2</sub> nel secondo periodo',a:c2,u:'',e:`cosφ<sub>2</sub> = ${p.p2}/√(${p.p2}² + ${p.q}²) = <b>${fmt(c2,3)}</b>: con poca potenza attiva e Q fissa il cosφ crolla.`},
+ {l:'Corrente I<sub>2</sub>',a:i2,u:'A',e:`I<sub>2</sub> = ${p.p2*1000}/(√3·400·${fmt(c2,3)}) = <b>${fmt(i2)} A</b>`},
+ {l:'Corrente termicamente equivalente I<sub>b</sub>',a:ib,u:'A',e:`In secondi: T = ${fmt(p.T*60,0)} s, t<sub>1</sub> = ${fmt(p.t1*60,0)} s, t<sub>2</sub> = ${fmt(t2*60,0)} s. I<sub>b</sub> = √[(${fmt(i1)}²·${fmt(p.t1*60,0)} + ${fmt(i2)}²·${fmt(t2*60,0)})/${fmt(p.T*60,0)}] = <b>${fmt(ib)} A</b>`}]}}
+
+function gE5(p){p=p||{p:[ri(15,50),ri(15,50),ri(15,50)],t:[ri(1,4),ri(1,4),ri(1,4)],q:ri(10,35)};
+ const T=p.t.reduce((a,b)=>a+b,0),c=p.p.map(x=>x/Math.hypot(x,p.q)),I=p.p.map((x,i)=>x*1000/(R3*400*c[i])),ib=Math.sqrt(I.reduce((s,v,i)=>s+v*v*p.t[i],0)/T);
+ return {x:`Un carico trifase (V<sub>n</sub> = 400 V) ha potenza reattiva <b>Q = ${p.q} kvar</b> fissa nel tempo. Il ciclo dura ${T} h: ${p.p.map((v,i)=>`<b>${v} kW per ${p.t[i]} h</b>`).join(', ')}. Calcola i tre cosφ, le correnti e la corrente termicamente equivalente.`,
+ ch:chart(p.p.map((v,i)=>({v,t:p.t[i]})),'kW','h'),
+ s:[...c.map((v,i)=>({l:`cosφ<sub>${i+1}</sub>`,a:v,u:'',e:`cosφ<sub>${i+1}</sub> = ${p.p[i]}/√(${p.p[i]}² + ${p.q}²) = <b>${fmt(v,3)}</b>`})),
+ ...I.map((v,i)=>({l:`Corrente I<sub>${i+1}</sub>`,a:v,u:'A',e:`I<sub>${i+1}</sub> = ${p.p[i]*1000}/(√3·400·${fmt(c[i],3)}) = <b>${fmt(v)} A</b>`})),
+ {l:'Corrente termicamente equivalente I<sub>b</sub>',a:ib,u:'A',e:`I<sub>b</sub> = √[(${I.map((v,i)=>`${fmt(v)}²·${p.t[i]}`).join(' + ')})/${T}] = <b>${fmt(ib)} A</b>. Qui i tempi restano in ore: basta che siano tutti nella stessa unità.`}]}}
+
+function gIz(p){
+ if(!p){const t=pk([[10,1.1],[15,1.05],[20,1],[25,0.95],[30,0.89]]),d=pk([[0.5,1.02],[0.8,1],[1,0.98],[1.2,0.96]]),c=pk([[1,1],[2,0.9]]),r=pk([[1.5,1],[2,0.9]]),I0=pk([127,158,187,229,277]),iz=I0*t[1]*c[1]*d[1]*r[1];
+  p={I0,k:[t[1],c[1],d[1],r[1]],ib:Math.random()<0.6?Math.round(iz*pk([0.85,0.9,1.04,1.08])):0,
+  txt:`Una linea trifase in cavi unipolari isolati in PVC è posata in tubo interrato a <b>${fmt(d[0])} m</b> di profondità${c[0]==2?', con un <b>secondo circuito a 0,25 m</b>':', <b>senza altri circuiti vicini</b>'}. Il terreno è a <b>${t[0]} °C</b> con resistività termica <b>${fmt(r[0])} K·m/W</b>. Dalla tabella I<sub>0</sub> = ${I0} A.`}}
+ const K=p.k.reduce((a,b)=>a*b,1),iz=p.I0*K,ok=!p.ib||iz>=p.ib;
+ const s=[{l:'Prodotto K<sub>1</sub>·K<sub>2</sub>·K<sub>3</sub>·K<sub>4</sub>',a:K,u:'',e:`${p.k.map(v=>fmt(v)).join('·')} = <b>${fmt(K,4)}</b>`},
+  {l:'Portata I<sub>z</sub>',a:iz,u:'A',e:`I<sub>z</sub> = I<sub>0</sub>·K<sub>1</sub>·K<sub>2</sub>·K<sub>3</sub>·K<sub>4</sub> = ${p.I0}·${fmt(K,4)} = <b>${fmt(iz,1)} A</b>`}];
+ if(p.ib){s.push({l:`Il cavo va bene per un carico con I<sub>b</sub> = ${p.ib} A?`,o:['Sì, perché I<sub>z</sub> ≥ I<sub>b</sub>','No, perché I<sub>z</sub> &lt; I<sub>b</sub>'],a:ok?0:1,e:`I<sub>z</sub> = ${fmt(iz,1)} A ${ok?'≥':'&lt;'} I<sub>b</sub> = ${p.ib} A: ${ok?'la conduttura è adatta.':'la conduttura non va bene.'}`});
+  if(!ok)s.push({l:'Che cosa conviene fare?',o:['Aumentare la sezione o usare cavi isolati in EPR al posto del PVC','Interrare i cavi più in profondità','Aggiungere un altro circuito nello stesso scavo','Scegliere un terreno con resistività termica più alta'],a:0,e:'Con una sezione maggiore cresce I<sub>0</sub>; l’EPR sopporta temperature più alte del PVC e ha più portata. Le altre scelte la riducono.'})}
+ return {x:p.txt+` Dalle tabelle dei coefficienti: K<sub>1</sub> = ${fmt(p.k[0])}, K<sub>2</sub> = ${fmt(p.k[1])}, K<sub>3</sub> = ${fmt(p.k[2])}, K<sub>4</sub> = ${fmt(p.k[3])}.`+(p.ib?` Il carico assorbe I<sub>b</sub> = ${p.ib} A.`:''),s}}
+
+/* ---------- domande ---------- */
+const M=(id,t,q,o,e)=>({id,t,k:'mc',q,o,a:0,e});
+const F=(id,t,q,b,e)=>({id,t,k:'fill',q,b,e});
+const C=(id,t,n,g,p0)=>({id,t,k:'calc',n,g,p0});
+const bl=(o,a=0)=>({o,a:typeof a=='string'?o.indexOf(a):a});
+const KU=['1','0,8','0,75','0,7','0,6'],KC=['1','0,8','0,7','0,6','0,5','0,45'],SV=['40','50','60','70','80','90'];
+const POSE=['in tubo protettivo o in cunicolo sotterraneo','come la 61 ma senza tubo protettivo','con protezione meccanica addizionale (tegole, coppi, lastre di cemento)'];
+const KK=['temperatura del terreno','circuiti vicini','profondità di posa','resistività termica del terreno'];
+
+const ITEMS=[
+/* Fotovoltaico */
+M('pv1','pv','Quale parte della radiazione solare arriva a terra senza incontrare ostacoli ed è la quota maggiore?',['Diretta, circa il 70%','Diffusa, circa il 7%','Riflessa, circa il 5%','Assorbita, circa il 18%'],'Diretta 70%, assorbita 18%, diffusa 7%, riflessa 5%.'),
+M('pv2','pv','La radiazione diffusa…',['colpisce le molecole dell’atmosfera, viene deviata in tutte le direzioni e poi raggiunge la terra','rimbalza indietro e torna nello spazio','viene assorbita dalle molecole dell’atmosfera','raggiunge la terra senza incontrare ostacoli'],'Le altre risposte descrivono la radiazione riflessa, quella assorbita e quella diretta.'),
+F('pv3','pv','La radiazione {0} rimbalza indietro tornando nello spazio ed è circa il {1}; quella {2}, circa il {3}, è trattenuta dalle molecole dell’atmosfera.',[bl(['riflessa','diffusa','diretta','assorbita']),bl(['5%','7%','18%','70%']),bl(['assorbita','riflessa','diffusa','diretta']),bl(['5%','7%','18%','70%'],'18%')]),
+M('pv4','pv','Che cosa indica AM1 (Air Mass 1, massa d’aria unitaria)?',['Lo spessore dello strato di atmosfera che la radiazione attraversa quando il sole è allo zenit','La potenza solare che arriva su 1 m² di modulo','La massa d’aria che raffredda il modulo con vento a 1 m/s','L’irraggiamento di riferimento di 1000 W/m²']),
+M('pv5','pv','Il NOCT è la temperatura della cella misurata in queste condizioni ambientali:',['T ambiente 20 °C, irraggiamento 800 W/m², vento 1 m/s','T cella 25 °C, irraggiamento 1000 W/m²','T ambiente 25 °C, irraggiamento 1000 W/m², nessun vento','T ambiente 20 °C, irraggiamento 1000 W/m², vento 1 m/s'],'NOCT = Nominal Operating Cell Temperature. La seconda opzione sono le STC, usate per I<sub>sc</sub> e V<sub>oc</sub>.'),
+M('pv6','pv','Le condizioni STC (Standard Test Conditions) in cui si misurano I<sub>sc(STC)</sub> e V<sub>oc(STC)</sub> sono:',['H = 1000 W/m² e T<sub>c</sub> = 25 °C','H = 800 W/m² e T<sub>amb</sub> = 20 °C','H = 1000 W/m² e T<sub>amb</sub> = 20 °C','H = 800 W/m² e T<sub>c</sub> = 45 °C'],'In laboratorio la cella è tenuta a 25 °C e irradiata perpendicolarmente con 1000 W/m².'),
+C('c-tc','pv','Temperatura di cella',gTc,{noct:43,ta:10,h:1000}),
+M('pv15','pv','Una cella con NOCT = 45 °C lavora in un ambiente a 20 °C con 800 W/m². Quanto vale T<sub>c</sub>?',['45 °C','20 °C','25 °C','65 °C'],'Sono proprio le condizioni del NOCT: T<sub>c</sub> = 20 + 800·(45 − 20)/800 = 45 °C.'),
+M('pv7','pv','La corrente di cortocircuito I<sub>sc</sub> dipende soprattutto…',['dall’irraggiamento H','dalla temperatura di cella T<sub>c</sub>','dalla tensione a vuoto','dal numero di celle in serie'],'I<sub>sc</sub> = H/1000·[I<sub>sc(STC)</sub> + α(T<sub>c</sub> − 25)]: è proporzionale a H, il termine con α è piccolo.'),
+M('pv8','pv','La tensione a vuoto V<sub>oc</sub> dipende soprattutto…',['dalla temperatura di cella T<sub>c</sub>','dall’irraggiamento H','dalla corrente di cortocircuito','dalla resistenza del carico'],'V<sub>oc</sub> = V<sub>oc(STC)</sub> + A·ln(H/1000) − β(T<sub>c</sub> − 25): H compare solo nel logaritmo e pesa poco, la temperatura pesa di più.'),
+M('pv9','pv','Se la temperatura di cella sale, la tensione a vuoto V<sub>oc</sub>…',['diminuisce','aumenta','resta uguale','si annulla'],'Per il termine −β·(T<sub>c</sub> − 25): più la cella è calda, più la V<sub>oc</sub> scende.'),
+M('pv10','pv','L’irraggiamento passa da 1000 a 500 W/m² e T<sub>c</sub> resta 25 °C. La I<sub>sc</sub>…',['si dimezza','raddoppia','resta uguale','diminuisce di poco'],'Con T<sub>c</sub> = 25 °C il termine α(T<sub>c</sub> − 25) è zero: I<sub>sc</sub> = 0,5·I<sub>sc(STC)</sub>.'),
+F('pv11','pv','Nella formula A = M·K<sub>A</sub>·k·T<sub>c</sub>/q: M è {0}, k vale {1}, q vale {2} e T<sub>c</sub> va espressa in {3}.',[bl(['il numero di celle in serie','il numero di moduli in parallelo','la massa d’aria']),bl(['1,38·10⁻²³','1,6·10⁻¹⁹','5,123·10⁻³']),bl(['1,6·10⁻¹⁹ C (carica dell’elettrone)','1,38·10⁻²³','1000 W/m²']),bl(['kelvin (°C + 273)','gradi Celsius','gradi Fahrenheit'])],'K<sub>A</sub> è una costante data dal testo (1,5 negli esercizi).'),
+C('c-mod','pv','Modulo da 60 celle: I<sub>sc</sub> e V<sub>oc</sub>',gMod,{n:60,voc:36.46,isc:8.55,noct:45,al:5.123,be:0.114,ka:1.5,ta:20,h:800}),
+C('c-mod2','pv','Lo stesso modulo a 35 °C e 1100 W/m² (compito)',gMod,{n:60,voc:36.46,isc:8.55,noct:45,al:5.123,be:0.114,ka:1.5,ta:35,h:1100}),
+M('pv12','pv','Nel circuito equivalente della cella, la corrente prodotta dalla luce è rappresentata da…',['un generatore di corrente (I<sub>pv</sub>)','un diodo','la resistenza in parallelo R<sub>p</sub>','un generatore di tensione'],'Il generatore di corrente I<sub>pv</sub> simboleggia la generazione di corrente grazie alla luce; la giunzione p-n è il diodo.'),
+F('pv13','pv','Nel circuito equivalente la corrente I<sub>pv</sub> si divide: una parte attraversa il {0} (I<sub>d</sub>), una parte la resistenza {1} (I<sub>p</sub>); il resto va al carico passando per la resistenza {2}, che rappresenta contatti e cavi.',[bl(['diodo','condensatore','fusibile']),bl(['in parallelo Rp','in serie Rs','di carico']),bl(['in serie Rs','in parallelo Rp','di terra'])],'Quindi la corrente al carico è I = I<sub>pv</sub> − I<sub>d</sub> − I<sub>p</sub>.'),
+M('pv14','pv','A circuito aperto (morsetti scollegati), una cella illuminata…',['ha tensione V<sub>oc</sub> ma corrente nulla','ha corrente I<sub>sc</sub> ma tensione nulla','ha tensione e corrente nulle','eroga la sua potenza massima'],'A circuito aperto c’è tensione ma non corrente; in cortocircuito c’è la corrente I<sub>sc</sub> e la tensione è nulla.'),
+/* Semiconduttori */
+M('se1','semi','Quanti elettroni di valenza (elettroni esterni) ha un atomo di silicio?',['4','3','5','8'],'Ogni atomo di silicio forma 4 legami con gli atomi vicini.'),
+M('se2','semi','Drogando il silicio con il fosforo (5 elettroni di valenza) si ottiene…',['un semiconduttore di tipo n: un elettrone resta libero di muoversi','un semiconduttore di tipo p: si crea una lacuna','un isolante','silicio puro'],'4 elettroni del fosforo formano i legami, il quinto resta libero.'),
+M('se3','semi','Drogando il silicio con il boro (3 elettroni di valenza) si ottiene…',['un semiconduttore di tipo p, con una lacuna (manca un elettrone in un legame)','un semiconduttore di tipo n, con un elettrone libero','un conduttore metallico','un semiconduttore carico positivamente'],'Al boro manca un elettrone per completare i 4 legami: si forma una lacuna.'),
+M('se4','semi','Un pezzo di silicio drogato n, nel suo complesso, è…',['elettricamente neutro','carico negativamente','carico positivamente','privo di elettroni'],'L’elettrone in più è libero di muoversi, ma il fosforo ha anche un protone in più: le cariche si bilanciano.'),
+F('se5','semi','Drogaggio di tipo {0}: ci sono elettroni in più (fosforo). Drogaggio di tipo {1}: mancano elettroni, cioè ci sono {2} (boro).',[bl(['n','p']),bl(['p','n']),bl(['lacune','protoni liberi','neutroni'])]),
+M('se6','semi','Che cosa si ottiene mettendo a contatto silicio di tipo n e silicio di tipo p?',['Una giunzione p-n, che si comporta come un diodo','Un condensatore','Un resistore','Silicio puro'],'Per questo nel circuito equivalente della cella compare un diodo.'),
+F('se7','semi','Alla giunzione gli elettroni liberi del lato {0} vanno a riempire le lacune del lato {1}: vicino alla giunzione il lato n resta carico {2} e il lato p carico {3}, e nasce un campo elettrico.',[bl(['n','p']),bl(['p','n']),bl(['positivamente','negativamente']),bl(['negativamente','positivamente'])]),
+M('se8','semi','In una cella illuminata, che cosa fa nascere la corrente?',['L’energia della luce libera elettroni dagli atomi di silicio; se c’è un collegamento esterno, circolano nel carico','Il fosforo cede protoni al boro','La cella accumula carica come una batteria e poi si scarica','Gli elettroni passano dal carico alla cella anche senza luce'],'Il campo della giunzione spinge gli elettroni liberati verso il lato n; chiudendo il circuito tornano al lato p a riempire le lacune.'),
+M('se10','semi','In una cella, il lato n (in alto) e il lato p (in basso) diventano…',['il polo negativo (n) e il polo positivo (p)','il polo positivo (n) e il polo negativo (p)','entrambi positivi','entrambi neutri, non c’è tensione'],'Gli elettroni liberati si raccolgono nel lato n, che diventa il polo −; il lato p è il polo +.'),
+M('se9','semi','Dimensioni tipiche di una cella fotovoltaica in silicio:',['15,6 cm × 15,6 cm','1,56 m × 1,56 m','1,5 mm × 1,5 mm','50 cm × 50 cm']),
+/* Diagramma di carico, Ku e Kc */
+M('ca1','carico','Il diagramma di carico è un grafico con…',['il tempo in ascissa e la potenza in ordinata','la potenza in ascissa e il tempo in ordinata','la tensione in ascissa e la corrente in ordinata','la corrente in ascissa e l’energia in ordinata']),
+M('ca2','carico','L’area sotto il diagramma di carico rappresenta…',['l’energia consumata (kWh), quella pagata in bolletta','la potenza massima','la corrente media','il fattore di potenza'],'Area = P·t, cioè energia.'),
+C('c-en','carico','Energia dal diagramma di carico',gEn,{a:[['lavatrice',1.5,6],['asciugatrice',1,10],['forno',2,8]]}),
+M('ca3','carico','Perché per stimare la potenza di un impianto si usano K<sub>u</sub> e K<sub>c</sub>?',['Perché non si può prevedere con esattezza il diagramma di carico: si usano coefficienti statistici (tabelle CEI)','Perché le norme vietano di usare la potenza nominale','Per calcolare il rendimento dei motori','Per trasformare i kW in kVA']),
+M('ca4','carico','Il fattore di utilizzazione K<sub>u</sub>…',['esprime quanto si usa un carico rispetto alla sua potenza nominale (numero tra 0 e 1)','indica la probabilità che più carichi dello stesso tipo funzionino insieme','è il rapporto tra potenza resa e potenza assorbita','vale sempre 0,8 per le prese']),
+M('ca5','carico','Il fattore di contemporaneità K<sub>c</sub>…',['indica la probabilità che carichi dello stesso tipo funzionino nello stesso momento (numero tra 0 e 1)','esprime quanto si usa un singolo carico rispetto alla sua potenza nominale','è il cosφ medio dell’impianto','è il rapporto tra corrente di impiego e portata']),
+M('ca6','carico','Un motore trifase viene usato all’80% della sua potenza nominale. Quanto vale K<sub>u</sub>?',['0,8','0,2','80','1,25']),
+F('ca7','carico','Dalla tabella, K<sub>u</sub> di: lampade {0}, forni {1}, motori fino a 2 kW {2}, motori da 2 a 10 kW {3}, motori oltre 10 kW {4}.',[bl(KU,'1'),bl(KU,'1'),bl(KU,'0,7'),bl(KU,'0,75'),bl(KU,'0,8')]),
+F('ca8','carico','Dalla tabella, K<sub>c</sub> di: lampade {0}, forni {1}, motori fino a 2 kW (fino a 10 motori) {2}, motori fino a 2 kW (fino a 20 motori) {3}, motori da 2 a 10 kW (fino a 10 motori) {4}, motori da 2 a 10 kW (fino a 50 motori) {5}.',[bl(KC,'0,8'),bl(KC,'1'),bl(KC,'0,6'),bl(KC,'0,5'),bl(KC,'0,7'),bl(KC,'0,45')],'Per motori oltre 10 kW, fino a 5 motori: K<sub>c</sub> = 0,8.'),
+C('c-kukc','carico','Motori e lampade con K<sub>u</sub> e K<sub>c</sub>',gKu,{n1:15,p1:1.5,n2:3,p2:7.5,nl:12,pl:58}),
+/* Potenza convenzionale */
+M('pc1','pc','La potenza convenzionale P<sub>c</sub> di un impianto è…',['la potenza per cui si dimensiona l’impianto: somma delle potenze dei carichi tenendo conto di K<sub>u</sub> e K<sub>c</sub>','la somma delle potenze di targa di tutti i carichi','la potenza massima che il contatore può erogare','la potenza meccanica resa dai motori']),
+M('pc2','pc','La potenza di targa di un motore asincrono (es. 7,5 kW) è…',['la potenza meccanica resa all’albero','la potenza elettrica assorbita dalla rete','la potenza reattiva','la potenza persa in calore'],'Per questo serve il rendimento: P<sub>ass</sub> = P<sub>resa</sub>/η.'),
+M('pc3','pc','Il rendimento η di un motore è…',['P<sub>resa</sub> (meccanica) / P<sub>assorbita</sub> (elettrica)','P<sub>assorbita</sub> / P<sub>resa</sub>','P attiva / P apparente','P reattiva / P attiva'],'È sempre minore di 1.'),
+C('c-pass','pc','Potenza assorbita da un motore',gPass,{pr:750,et:0.81}),
+C('c-grp','pc','Gruppo di motori oltre 10 kW',gGrp,{n:5,pr:11,et:0.87}),
+F('pc4','pc','Presa monofase: P<sub>M</sub> = {0} con cosφ = {1}. Presa trifase: P<sub>M</sub> = {2} con cosφ = {3}.',[bl(['Vn·In·cosφ','√3·Vn·In·cosφ','3·Vn·In']),bl(['0,9','0,8','1']),bl(['√3·Vn·In·cosφ','Vn·In·cosφ','√3·Vn·In']),bl(['0,9','0,8','1'],'0,8')]),
+M('pc5','pc','Per prese monofase in utenze civili il coefficiente K<sub>p</sub> è compreso tra…',['0,05 e 0,2','0,15 e 0,4','0,7 e 0,8','0,8 e 1']),
+M('pc6','pc','Per prese trifase (o monofase industriali) K<sub>p</sub> è compreso tra…',['0,15 e 0,4','0,05 e 0,2','0,5 e 0,7','0,9 e 1']),
+M('pc7','pc','Il coefficiente K<sub>p</sub> delle prese tiene conto…',['sia dell’utilizzo della presa sia della contemporaneità di più prese (K<sub>p</sub> = K<sub>u</sub>·K<sub>c</sub>)','solo del cosφ della presa','del rendimento degli apparecchi collegati','della lunghezza della linea']),
+C('c-pt','pc','Gruppo di prese trifase',gPT,{n:10,i:16}),
+C('c-pm','pc','Gruppo di prese monofase',gPM,{n:10,i:10,kp:0.2}),
+M('pc8','pc','Per i forni a resistenza si usa…',['cosφ = 1, K<sub>u</sub> = 1, K<sub>c</sub> = 1: la corrente è solo attiva','cosφ = 0,8 e K<sub>p</sub> = 0,4','cosφ = 0,74, K<sub>u</sub> = 0,75, K<sub>c</sub> = 0,7','cosφ = 0,9 e K<sub>p</sub> = 0,2'],'Esempio: 2 forni da 18 kW → P<sub>c</sub> = 2·18·1·1 = 36 kW, I = 36000/(√3·400·1) = 51,96 A.'),
+M('pc11','pc','Una corrente con cosφ = 0,8 ha componente attiva I·0,8 e componente reattiva I·…',['0,6','0,2','0,8','1,25'],'senφ = √(1 − 0,8²) = √0,36 = 0,6.'),
+M('pc9','pc','In un impianto con motori, forni e prese, come si ottiene la corrente totale I<sub>b</sub>?',['Si sommano le correnti attive tra loro e quelle reattive tra loro, poi I<sub>b</sub> = √(I<sub>r</sub>² + I<sub>x</sub>²)','Si sommano direttamente le correnti di tutti i carichi','Si fa la media delle correnti','Si prende la corrente del carico più grande'],'I carichi hanno cosφ diversi, quindi le correnti non sono in fase. Il cosφ dell’impianto è I<sub>r</sub>/I<sub>b</sub>.'),
+C('c-es3','pc','Scheda es. 3: 6 motori e 4 prese',gImp,{nm:6,pr:7.5,et:0.875,cs:0.82,nf:0,pf:0,np:4}),
+C('c-imp','pc','Impianto con motori, forni e prese',gImp,{nm:8,pr:7.5,et:0.86,cs:0.74,nf:2,pf:18,np:4}),
+M('pc10','pc','Velocità di sincronismo n = 60·f/p, con p = numero di coppie polari. Un motore a 4 poli alimentato a 50 Hz…',['1500 giri/min','3000 giri/min','750 giri/min','1000 giri/min'],'4 poli = 2 coppie polari: n = 60·50/2 = 1500 giri/min. Il rotore del motore asincrono gira un po’ più lento (scorrimento).'),
+/* Ssp */
+M('ss1','ssp','Il metodo della potenza apparente specifica S<sub>sp</sub> si usa quando…',['si hanno scarse informazioni sull’impianto (non si conoscono bene tipo e numero dei carichi)','si conoscono con precisione tutti i carichi','l’impianto è solo trifase','si deve calcolare la portata dei cavi']),
+M('ss2','ssp','S<sub>sp</sub> rappresenta la potenza apparente richiesta da ogni metro quadro di edificio e si misura in…',['VA/m²','W/m²','kWh/m²','A/m²'],'Dipende dalla tipologia di impianto o edificio.'),
+F('ss3','ssp','S<sub>sp</sub> in VA/m²: uffici {0}, scuole {1}, ospedali {2}, alberghi {3}, abitazioni {4}, centri commerciali {5}, officine {6}, falegnamerie {7}.',[bl(SV,'70'),bl(SV,'50'),bl(SV,'60'),bl(SV,'80'),bl(SV,'40'),bl(SV,'90'),bl(SV,'80'),bl(SV,'70')]),
+M('ss4','ssp','Triangolo delle potenze: quale relazione è corretta?',['P = S·cosφ','P = S·senφ','Q = S·cosφ','S = P + Q'],'P = S·cosφ, Q = S·senφ, S = √(P² + Q²).'),
+C('c-ssp','ssp','Potenza convenzionale con S<sub>sp</sub>',gSsp,{t:0,a:400,c:0.9}),
+M('ss5','ssp','Appartamento di 120 m²: con il metodo veloce (abitazioni) la potenza apparente vale…',['S = 4800 VA','S = 8400 VA','S = 120 VA','S = 3000 VA'],'S = 40 VA/m²·120 m² = 4800 VA; con cosφ = 0,9, P<sub>c</sub> = 4320 W.'),
+C('c-app','ssp','Appartamento: metodo veloce e preciso',gApp,{a:120,l:1000,n10:10,n16:3,sc:1500}),
+/* Ib */
+M('ib1','ib','La corrente termicamente equivalente I<sub>b</sub> è…',['la corrente costante che, in tutto il periodo, produrrebbe la stessa energia dissipata (effetto Joule) del ciclo reale','la media aritmetica delle correnti del ciclo','la corrente massima del ciclo','la corrente nominale del carico']),
+M('ib2','ib','Qual è la formula di I<sub>b</sub>?',['I<sub>b</sub> = √[(I<sub>1</sub>²·t<sub>1</sub> + I<sub>2</sub>²·t<sub>2</sub> + I<sub>3</sub>²·t<sub>3</sub>)/T]','I<sub>b</sub> = (I<sub>1</sub>·t<sub>1</sub> + I<sub>2</sub>·t<sub>2</sub> + I<sub>3</sub>·t<sub>3</sub>)/T','I<sub>b</sub> = √(I<sub>1</sub>² + I<sub>2</sub>² + I<sub>3</sub>²)','I<sub>b</sub> = (I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub>)/3']),
+M('ib3','ib','Da dove si ricava la formula di I<sub>b</sub>?',['Si eguaglia l’energia R·I<sub>b</sub>²·T a quella del ciclo R·(I<sub>1</sub>²t<sub>1</sub> + I<sub>2</sub>²t<sub>2</sub> + I<sub>3</sub>²t<sub>3</sub>) e R si semplifica','Dalla legge di Ohm V = R·I','Dal triangolo delle potenze','Dal rendimento del carico']),
+M('ib4','ib','Nella formula di I<sub>b</sub>, i tempi t<sub>1</sub>, t<sub>2</sub>… e il periodo T…',['devono essere tutti nella stessa unità di misura','vanno sempre in ore','vanno in minuti, ma T in secondi','non servono: contano solo le correnti'],'Nella scheda 4 si è passati tutti in secondi (600 s, 150 s, 450 s); nella scheda 5 si sono lasciate le ore. L’errore da evitare è mescolare minuti e secondi.'),
+C('c-ib1','ib','Corrente termicamente equivalente',gIb1,{i1:5,t1:3,i2:9,t2:5}),
+M('ib5','ib','Rispetto alla media delle correnti del ciclo, I<sub>b</sub> è…',['maggiore o uguale, perché le correnti sono elevate al quadrato','sempre minore','sempre uguale','sempre il doppio'],'Esempio: 5 A per 3 min e 9 A per 5 min. Media 7,5 A, I<sub>b</sub> = 7,75 A.'),
+M('ib7','ib','La corrente di un carico trifase si può calcolare anche come…',['I = S/(√3·V), con S = √(P² + Q²)','I = P/V','I = Q/(√3·V)','I = S·√3·V'],'Infatti P/(√3·V·cosφ) = S/(√3·V), perché P/cosφ = S.'),
+M('ib6','ib','Con potenza reattiva Q fissa, se la potenza attiva P diminuisce, il cosφ…',['diminuisce','aumenta','resta uguale','diventa 1'],'cosφ = P/√(P² + Q²). Nella scheda 4, con P = 5 kW e Q = 40 kvar, cosφ = 0,124 e la corrente resta alta (58 A).'),
+C('c-es4','ib','Scheda es. 4: carico con picco',gE4,{p1:65,p2:5,q:40,T:10,t1:2.5,note:' (Potenza nominale 50 kW: per il 25% del ciclo assorbe il 130%, poi il 10%.)'}),
+C('c-es5','ib','Scheda es. 5: tre periodi con Q fissa',gE5,{p:[30,36,24],t:[2,3,2],q:25}),
+/* Cavi interrati */
+M('cv9','cavi','Quando si usa la posa interrata dei cavi?',['Per cavi in media tensione (MT) o di sezione elevata','Solo per le prese di casa','Per i cavi dei moduli fotovoltaici sul tetto','Mai, è vietata dalle norme']),
+F('cv10','cavi','Posa n° 61: {0}. Posa n° 62: {1}. Posa n° 63: {2}.',[bl(POSE,0),bl(POSE,1),bl(POSE,2)]),
+M('cv1','cavi','La formula della portata dei cavi interrati è…',['I<sub>z</sub> = I<sub>0</sub>·K<sub>1</sub>·K<sub>2</sub>·K<sub>3</sub>·K<sub>4</sub>','I<sub>z</sub> = I<sub>0</sub>/(K<sub>1</sub>·K<sub>2</sub>·K<sub>3</sub>·K<sub>4</sub>)','I<sub>z</sub> = I<sub>0</sub> + K<sub>1</sub> + K<sub>2</sub> + K<sub>3</sub> + K<sub>4</sub>','I<sub>z</sub> = I<sub>b</sub>·K<sub>1</sub>·K<sub>2</sub>'],'I<sub>0</sub> è la portata da tabella nelle condizioni di riferimento.'),
+F('cv2','cavi','K<sub>1</sub> tiene conto di: {0}. K<sub>2</sub>: {1}. K<sub>3</sub>: {2}. K<sub>4</sub>: {3}.',[bl(KK,0),bl(KK,1),bl(KK,2),bl(KK,3)]),
+M('cv3','cavi','La portata I<sub>0</sub> della tabella è riferita a queste condizioni:',['terreno a 20 °C, nessun circuito vicino, profondità 0,8 m, resistività termica 1,5 K·m/W','terreno a 25 °C, due circuiti vicini, profondità 1 m, resistività 2 K·m/W','terreno a 30 °C, nessun circuito vicino, profondità 0,5 m, resistività 1 K·m/W','terreno a 15 °C, profondità 0,8 m, resistività 2,5 K·m/W'],'In queste condizioni tutti i K valgono 1.'),
+M('cv4','cavi','Se il terreno è a 15 °C invece che a 20 °C, K<sub>1</sub>…',['è maggiore di 1 (es. 1,05): il cavo smaltisce meglio il calore','è minore di 1','vale 0','resta 1']),
+M('cv5','cavi','Interrando i cavi più in profondità (1 m invece di 0,8 m), la portata…',['diminuisce leggermente (K<sub>3</sub> = 0,98)','aumenta (K<sub>3</sub> = 1,02)','non cambia','si dimezza'],'Più in profondità il calore si smaltisce peggio; a 0,5 m invece K<sub>3</sub> = 1,02.'),
+M('cv6','cavi','Un terreno con resistività termica 2 K·m/W (invece di 1,5)…',['riduce la portata: K<sub>4</sub> = 0,90','aumenta la portata: K<sub>4</sub> = 1,10','non influisce sulla portata','raddoppia la portata']),
+M('cv11','cavi','Due tubi interrati a 0,25 m l’uno dall’altro, ciascuno con un circuito: K<sub>2</sub> vale…',['0,90','1','1,05','0,98'],'I circuiti vicini si scaldano a vicenda. Con un solo circuito K<sub>2</sub> = 1.'),
+C('c-iz1','cavi','Portata di due circuiti interrati',gIz,{I0:187,k:[1.05,0.9,0.98,1],ib:0,txt:'Due tubi interrati a <b>1 m</b> di profondità e a <b>0,25 m</b> l’uno dall’altro contengono ciascuno 3 cavi unipolari isolati in <b>PVC</b> da <b>95 mm²</b>. Il terreno ha resistività termica <b>1,5 K·m/W</b> ed è a <b>15 °C</b>. Dalla tabella I<sub>0</sub> = 187 A.'}),
+M('cv7','cavi','Una conduttura è adatta al carico se…',['I<sub>b</sub> ≤ I<sub>z</sub>: la corrente di impiego non supera la portata','I<sub>b</sub> ≥ I<sub>z</sub>','I<sub>z</sub> = 0','I<sub>0</sub> ≤ I<sub>b</sub>']),
+M('cv8','cavi','Se risulta I<sub>z</sub> &lt; I<sub>b</sub>, cosa si può fare?',['Aumentare la sezione dei conduttori oppure usare cavi isolati in EPR al posto del PVC','Interrare i cavi più in profondità','Aggiungere altri circuiti nello stesso scavo','Usare un terreno con resistività termica più alta'],'L’EPR sopporta temperature più alte del PVC, quindi a parità di sezione ha portata maggiore.'),
+C('c-iz2','cavi','Verifica di una conduttura con neutro',gIz,{I0:277,k:[1.05,1,0.98,0.9],ib:265,txt:'Una conduttura trifase con neutro è fatta con cavi unipolari con guaina, isolati in <b>PVC</b>, posati in un <b>unico tubo</b> interrato a <b>1 m</b>. Il terreno ha resistività termica <b>2 K·m/W</b> ed è a <b>15 °C</b>. Conduttori in rame: <b>185 mm²</b> per le fasi, 95 mm² per il neutro. Dalla tabella I<sub>0</sub> = 277 A.'}),
+C('c-iz3','cavi','Cavi in EPR a 0,5 m (compito)',gIz,{I0:198,k:[1,1,1.02,0.9],ib:0,txt:'Tre cavi unipolari isolati in <b>EPR</b> da <b>70 mm²</b> sono interrati a <b>0,5 m</b>. Il terreno è a <b>20 °C</b> con resistività termica <b>2 K·m/W</b>. Dalla tabella I<sub>0</sub> = 198 A.'})
+];
+const TOP=[['pv','Fotovoltaico','Fotovoltaico'],['semi','Drogaggio e giunzione','Drogaggio'],['carico','Diagramma di carico, K<sub>u</sub> e K<sub>c</sub>','Ku e Kc'],['pc','Potenza convenzionale','Motori e prese'],['ssp','Potenza specifica S<sub>sp</sub>','Ssp'],['ib','Corrente I<sub>b</sub>','Corrente Ib'],['cavi','Cavi interrati','Cavi interrati']];
+const TN=Object.fromEntries(TOP.map(t=>[t[0],t[1]]));
+const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const TL={mc:'Risposta multipla',fill:'Completa la frase',calc:'Esercizio'};
+
+/* ---------- stato ---------- */
+const S={view:'train',topic:'pv',pos:{},res:{},sim:null,rst:false};
+const I={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({res:S.res,pos:S.pos,topic:S.topic}))}catch(e){}}
+const isNum=o=>o.every(v=>/^[\d,%\s]+$/.test(v));
+function inst(id,key,fresh){
+ const it=byId[id];
+ if(!I[key]||fresh){
+  const x={};
+  if(it.k=='mc'){x.ord=shuf(it.o.map((_,i)=>i));x.st=[{}]}
+  else if(it.k=='fill'){x.ord=it.b.map(b=>isNum(b.o)?b.o.map((_,i)=>i):shuf(b.o.map((_,i)=>i)));x.st=it.b.map(()=>({}));x.v=it.b.map(()=>'')}
+  else{const rnd=!!fresh||key.startsWith('s:');x.rnd=rnd;x.d=it.g(rnd?null:clone(it.p0));x.st=x.d.s.map(()=>({}))}
+  I[key]=x}
+ return I[key];
+}
+function topicList(){return ITEMS.filter(i=>i.t==S.topic)}
+function cur(){
+ if(S.view=='sim'){const s=S.sim;if(!s)return null;const j=s.end?s.rev:s.i;if(j==null)return null;return {id:s.list[j],key:'s:'+s.list[j],j,n:s.list.length}}
+ if(S.view!='train')return null;
+ const list=topicList(),j=Math.max(0,Math.min(S.pos[S.topic]||0,list.length-1));
+ return {id:list[j].id,key:list[j].id,j,n:list.length};
+}
+function rec(c){if(c.key.startsWith('s:'))return;const x=I[c.key];S.res[c.id]=[x.st.filter(t=>t.f===true).length,x.st.filter(t=>t.f!==undefined).length,x.st.length];save()}
+
+/* ---------- rendering ---------- */
+const fb=(ok,html,lbl)=>`<div class="fb ${ok?'ok':'ko'}"><b>${lbl||(ok?'Giusto.':'Sbagliato.')}</b> ${html}</div>`;
+function stepH(s,st,i){
+ const done=st.ok||st.show||(s.o&&st.v!=null);
+ let h=`<li class="step${st.ok?' good':done?' bad':''}"><div class="sl"><span class="n">${i+1}</span>${s.l}</div>`;
+ if(s.o){h+=`<div class="opts">${s.o.map((o,j)=>{let k='';if(st.v!=null){if(j===s.a)k=' ok';else if(j===st.v)k=' ko'}return `<button class="opt sm${k}" data-s="${i}" data-j="${j}"${st.v!=null?' disabled':''}>${o}</button>`}).join('')}</div>`;
+  if(st.v!=null)h+=fb(st.ok,s.e)}
+ else{
+  h+=`<div class="row"><input id="in${i}" data-i="${i}" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="risultato" aria-label="Risultato del passo ${i+1}" value="${esc(st.v||'')}"${done?' disabled':''}><span class="u">${s.u||''}</span>${done?'':`<button class="pri" data-c="${i}">Verifica</button>`}</div>`;
+  if(st.msg&&!done)h+=`<p class="warn">${st.msg}${st.tries?` <button class="link" data-sol="${i}">Mostra la soluzione</button>`:''}</p>`;
+  if(st.ok)h+=fb(true,(st.note||'')+s.e);
+  if(st.show)h+=fb(false,s.e,'Soluzione:')}
+ return h+'</li>';
+}
+function card(c,mode){
+ const it=byId[c.id],x=inst(c.id,c.key);
+ let h=`<article class="card" id="card"><div class="meta"><span class="tag">${TN[it.t]}</span><span>${mode=='train'?'':'Simulazione · '}${TL[it.k]} · ${c.j+1} di ${c.n}</span></div>`;
+ if(it.k=='mc'){const st=x.st[0],dn=st.f!==undefined;
+  h+=`<p class="q">${it.q}</p><div class="opts">${x.ord.map((oi,j)=>{let k='';if(dn){if(oi===it.a)k=' ok';else if(oi===st.v)k=' ko'}return `<button class="opt${k}" data-o="${oi}"${dn?' disabled':''}><span class="L">${'ABCDE'[j]}</span><span>${it.o[oi]}</span></button>`}).join('')}</div>`;
+  if(dn)h+=st.ok?fb(1,it.e||''):fb(0,`La risposta giusta è: <b>${it.o[it.a]}</b>.${it.e?' '+it.e:''}`)}
+ else if(it.k=='fill'){const dn=x.st[0].f!==undefined;
+  h+=`<p class="q fill">${it.q.replace(/\{(\d)\}/g,(m,n)=>{n=+n;const b=it.b[n],st=x.st[n];return `<select id="b${n}" data-b="${n}" class="${dn?(st.ok?'ok':'ko'):''}"${dn?' disabled':''} aria-label="Spazio ${n+1}"><option value="">scegli…</option>${x.ord[n].map(oi=>`<option value="${oi}"${String(oi)===x.v[n]?' selected':''}>${b.o[oi]}</option>`).join('')}</select>${dn&&!st.ok?`<span class="fix">→ ${b.o[b.a]}</span>`:''}`})}</p>`;
+  if(!dn)h+=`${x.msg?`<p class="warn">${x.msg}</p>`:''}<button class="pri big" data-fill>Verifica</button>`;
+  else{const w=x.st.filter(s=>!s.ok).length;h+=w?fb(0,`${w==1?'Uno spazio sbagliato':w+' spazi sbagliati'} su ${x.st.length}: accanto trovi la risposta giusta.${it.e?' '+it.e:''}`):fb(1,it.e||'')}}
+ else{h+=`<div class="ch-h"><h2 class="ct">${it.n}</h2>${mode=='train'?'<button class="ghost" data-new>Nuovi numeri</button>':''}</div><p class="note">${x.rnd?'Numeri nuovi, generati a caso.':'Numeri degli appunti.'} Va bene la virgola o il punto; è accettato un errore di arrotondamento del 2%.</p><p class="q">${x.d.x}</p>${x.d.ch||''}<ol class="steps">${x.d.s.map((s,i)=>stepH(s,x.st[i],i)).join('')}</ol>`}
+ return h+nav(c,mode)+'</article>';
+}
+function nav(c,mode){
+ if(mode=='rev')return `<div class="nav"><button class="ghost" data-back>← Torna al risultato</button></div>`;
+ const last=c.j==c.n-1,ti=TOP.findIndex(t=>t[0]==S.topic);
+ let nx=`<button class="pri" data-nav="1">Avanti →</button>`;
+ if(last)nx=mode=='sim'?`<button class="pri" data-simend>Consegna</button>`:ti<TOP.length-1?`<button class="pri" data-nexttopic>Prossimo argomento →</button>`:`<button class="pri" disabled>Fine</button>`;
+ return `<div class="nav"><button class="ghost" data-nav="-1"${c.j?'':' disabled'}>← Indietro</button>${nx}</div>`;
+}
+function partRes(k,mode,id){
+ if(mode=='sim'){const x=I[k];return x?[x.st.filter(t=>t.f===true).length,x.st.filter(t=>t.f!==undefined).length,x.st.length]:null}
+ return S.res[id];
+}
+function dots(c,mode){
+ const ids=mode=='sim'?S.sim.list:topicList().map(i=>i.id);
+ return `<div class="dots" role="group" aria-label="Vai alla domanda">${ids.map((id,j)=>{const r=partRes(mode=='sim'?'s:'+id:id,mode,id);let st='';if(r&&r[1])st=r[1]<r[2]?' h':r[0]==r[2]?' g':r[0]?' p':' r';return `<button class="dot${st}${j==c.j?' cur':''}" data-go="${j}" aria-label="Domanda ${j+1}">${j+1}</button>`}).join('')}</div>`;
+}
+const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\{\d\}/g,'…');
+function simView(){
+ const s=S.sim;
+ if(!s)return `<article class="card intro"><div class="meta"><span class="tag">Simulazione verifica</span></div><h2 class="ct">12 domande, come in verifica</h2><p>Otto domande di teoria (almeno una per argomento) e quattro esercizi di calcolo con numeri nuovi. Ogni risposta viene corretta subito; alla fine vedi il punteggio e un voto indicativo in decimi.</p><button class="pri big" data-simstart>Inizia la simulazione</button></article>`;
+ if(s.end&&s.rev==null)return result();
+ const c=cur();
+ return card(c,s.end?'rev':'sim')+(s.end?'':dots(c,'sim')+'<button class="ghost wide" data-simend>Consegna adesso</button>');
+}
+function result(){
+ const s=S.sim,sc=s.list.map(id=>{const x=I['s:'+id];return x?x.st.filter(t=>t.f===true).length/x.st.length:0});
+ const tot=sc.reduce((a,b)=>a+b,0),n=sc.length,voto=Math.max(1,Math.round(tot/n*20)/2);
+ return `<article class="card" id="card"><div class="meta"><span class="tag">Risultato della simulazione</span></div><div class="voto"><b>${fmt(voto,1)}</b><span>voto indicativo<br>${fmt(tot,1)} punti su ${n}</span></div><ol class="rl">${s.list.map((id,j)=>{const it=byId[id],p=sc[j];return `<li><button class="rrow" data-rev="${j}"><span class="rs ${p==1?'g':p>0?'p':'r'}">${p==1?'giusta':p>0?Math.round(p*100)+'%':'sbagliata'}</span><span>${it.k=='calc'?strip(it.n):strip(it.q)}</span></button></li>`}).join('')}</ol><p class="note">Tocca una riga per rivedere la correzione. Negli esercizi ogni passo vale una parte del punto.</p><button class="pri big" data-simstart>Nuova simulazione</button></article>`;
+}
+function side(){
+ const rows=TOP.map(([t,nm])=>{const its=ITEMS.filter(i=>i.t==t);let g=0,d=0,f=0;its.forEach(i=>{const r=S.res[i.id];if(r){g+=r[0];d+=r[1];if(r[1]==r[2])f++}});const p=d?Math.round(100*g/d):0;
+  return `<button class="prow" data-topic="${t}"><span class="pn">${nm}</span><span class="pv">${f}/${its.length}</span><span class="track"><i style="width:${p}%"></i></span><span class="pp">${d?p+'% di risposte giuste':'da iniziare'}</span></button>`}).join('');
+ return `<h2>Andamento per argomento</h2>${rows}<button class="ghost" data-reset>${S.rst?'Tocca di nuovo per azzerare tutto':'Azzera i progressi'}</button>`;
+}
+function head(){
+ let g=0,d=0;ITEMS.forEach(i=>{const r=S.res[i.id];if(r){g+=r[0];d+=r[1]}});
+ $('#score').textContent=d?`${g} risposte giuste su ${d} · ${Math.round(100*g/d)}%`:'Scegli un argomento e rispondi: la correzione è immediata.';
+ $('#sbar').style.width=d?(100*g/d)+'%':'0%';
+}
+function render(){
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v==S.view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ head();
+ const f=S.view=='form';$('#formulario').hidden=!f;$('#app').hidden=f;$('#chips').hidden=S.view!='train';
+ if(f)return;
+ if(S.view=='train'){
+  $('#chips').innerHTML=TOP.map(([t,,sh])=>`<button class="chip" data-topic="${t}" aria-pressed="${t==S.topic}">${sh}</button>`).join('');
+  const c=cur();$('#cardbox').innerHTML=card(c,'train')+dots(c,'train');
+ }else $('#cardbox').innerHTML=simView();
+ $('#side').innerHTML=side();
+}
+function toCard(){const el=$('#card');if(!el)return;const r=el.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.7)el.scrollIntoView({block:'start'})}
+function focusIn(k){const e=$('#in'+k);if(e){e.focus();try{e.select()}catch(_){}}}
+
+/* ---------- azioni ---------- */
+function setIdx(j){const c=cur();if(!c)return;j=Math.max(0,Math.min(c.n-1,j));if(S.view=='sim')S.sim.i=j;else{S.pos[S.topic]=j;save()}render();toCard()}
+function hint(v,s){
+ if(near(v/1000,s.a)||near(v*1000,s.a))return `Quasi: c’è un fattore 1000 di differenza, controlla l’unità${s.u?' ('+s.u+')':''}.`;
+ if(near(-v,s.a))return 'Controlla il segno.';
+ if(s.u=='°C'&&near(v-273,s.a))return 'Qui la temperatura va in °C, non in kelvin.';
+ const r=v/s.a;if(r>0.9&&r<1.1)return 'Ci sei quasi: ricontrolla un passaggio o gli arrotondamenti.';
+ return 'Non torna: ricontrolla il calcolo e riprova.';
+}
+function checkNum(i){
+ const c=cur(),x=inst(c.id,c.key),s=x.d.s[i],st=x.st[i],el=$('#in'+i);if(el)st.v=el.value;
+ if(st.ok||st.show)return;
+ const v=num(st.v);
+ if(isNaN(v)){st.msg='Scrivi un numero: va bene sia la virgola sia il punto.';render();focusIn(i);return}
+ let ok=near(v,s.a),note='';
+ if(!ok&&/^(W|VA)$/.test(s.u)&&near(v*1000,s.a)){ok=true;note=`Letto come ${fmt(v*1000,0)} ${s.u}. `}
+ if(st.f===undefined)st.f=ok;st.ok=ok;st.tries=(st.tries||0)+1;st.msg=ok?null:hint(v,s);st.note=note;
+ rec(c);render();if(!ok)focusIn(i);
+}
+function act(b){
+ const d=b.dataset,c=cur();
+ if(d.v!==undefined)return false;
+ if(d.topic){S.topic=d.topic;S.rst=false;save();if(S.view!='train')location.hash='allenamento';else{render();toCard()}return}
+ if(d.go!==undefined)return setIdx(+d.go);
+ if(d.nav!==undefined)return setIdx(c.j+ +d.nav);
+ if(d.nexttopic!==undefined){const ti=TOP.findIndex(t=>t[0]==S.topic);S.topic=TOP[ti+1][0];save();render();toCard();return}
+ if(d.o!==undefined){const it=byId[c.id],x=inst(c.id,c.key),st=x.st[0];if(st.f!==undefined)return;st.v=+d.o;st.f=st.ok=st.v===it.a;rec(c);render();return}
+ if(d.fill!==undefined){const it=byId[c.id],x=inst(c.id,c.key);it.b.forEach((_,n)=>{const el=$('#b'+n);if(el)x.v[n]=el.value});
+  if(x.v.some(v=>v==='')){x.msg='Completa tutti gli spazi prima di verificare.';render();return}
+  x.msg=null;it.b.forEach((b,n)=>{x.st[n].f=x.st[n].ok=+x.v[n]===b.a});rec(c);render();return}
+ if(d.c!==undefined)return checkNum(+d.c);
+ if(d.s!==undefined){const x=inst(c.id,c.key),i=+d.s,s=x.d.s[i],st=x.st[i];if(st.v!=null)return;st.v=+d.j;st.f=st.ok=st.v===s.a;rec(c);render();return}
+ if(d.sol!==undefined){const x=inst(c.id,c.key),st=x.st[+d.sol];st.show=true;if(st.f===undefined)st.f=false;rec(c);render();return}
+ if(d.new!==undefined){inst(c.id,c.key,true);render();return}
+ if(d.simstart!==undefined){
+  Object.keys(I).forEach(k=>{if(k.startsWith('s:'))delete I[k]});
+  const th=ITEMS.filter(i=>i.k!='calc'),ca=ITEMS.filter(i=>i.k=='calc');
+  const pick=TOP.map(([t])=>pk(th.filter(i=>i.t==t)));pick.push(pk(th.filter(i=>!pick.includes(i))));
+  S.sim={list:shuf([...pick,...shuf(ca).slice(0,4)]).map(i=>i.id),i:0,end:false,rev:null};render();toCard();return}
+ if(d.simend!==undefined){S.sim.end=true;S.sim.rev=null;render();toCard();return}
+ if(d.rev!==undefined){S.sim.rev=+d.rev;render();toCard();return}
+ if(d.back!==undefined){S.sim.rev=null;render();toCard();return}
+ if(d.reset!==undefined){if(!S.rst){S.rst=true;render();return}S.rst=false;S.res={};S.pos={};Object.keys(I).forEach(k=>{if(!k.startsWith('s:'))delete I[k]});save();render();return}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)act(b)});
+const keep=e=>{const t=e.target,c=cur();if(!c)return;const x=I[c.key];if(!x)return;if(t.dataset.i!==undefined)x.st[+t.dataset.i].v=t.value;if(t.dataset.b!==undefined)x.v[+t.dataset.b]=t.value};
+document.addEventListener('input',keep);document.addEventListener('change',keep);
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input[data-i]')){e.preventDefault();checkNum(+e.target.dataset.i)}});
+const VM={allenamento:'train',simulazione:'sim',formulario:'form'};
+function route(){const h=location.hash.slice(1);if(VM[h])S.view=VM[h]}
+addEventListener('hashchange',()=>{route();render()});
+
+function start(d){
+ let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ for(const o of [sv,d||{}]){if(o.res)S.res=o.res;if(o.pos)S.pos=o.pos;if(o.topic&&TN[o.topic])S.topic=o.topic}
+ $('#cnt').textContent=ITEMS.length;route();render();
+}
+try{window.claude?.hot?.snapshot?.(()=>({res:S.res,pos:S.pos,topic:S.topic}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
