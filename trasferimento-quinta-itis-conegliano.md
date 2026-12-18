@@ -37,6 +37,22 @@ Oltre all'istituto tecnico, la scuola ha un istituto professionale e un **corso 
 
 **Indirizzo in comune: solo Elettronica ed Elettrotecnica.** Se vieni da quell'indirizzo, il trasferimento rientra nel caso A, purché coincida anche l'articolazione (Elettronica, Elettrotecnica o Automazione). Se vieni da *Informatica e Telecomunicazioni*, al Galilei non risulta lo stesso indirizzo: è il caso B ⚠️
 
+### Spese aggiuntive del trasferimento (da Vittorio Veneto, Elettronica ed Elettrotecnica, articolazione Elettrotecnica, domanda d'esame già presentata)
+
+| Voce | Costo | Note |
+|---|---|---|
+| Nulla osta, iscrizione, trasmissione del fascicolo | 0 € | Sono pratiche tra scuole statali. |
+| Domanda di maturità e tassa d'esame (12,09 €) | 0 € in più | Sono già state pagate e passano al Galilei con il fascicolo. |
+| Tassa di frequenza della quinta (15,13 €) | 0 € in più | È una tassa allo Stato, vale per qualunque scuola statale. |
+| Contributo volontario al Galilei | da 0 a circa 100 € (importo da verificare ⚠️) | È volontario e non può condizionare l'iscrizione. Alla vecchia scuola si può chiedere il rimborso della parte non usata. |
+| Libri di quinta | da 0 a circa 250 € | Dipende da quanti testi cambiano. Prima di comprare, confronta gli elenchi dei libri adottati dalle due scuole. Considera libri usati o il comodato d'uso. |
+| Trasporto Vittorio Veneto → Conegliano (circa 15 km), gennaio–giugno | abbonamento mensile × 6 mesi (prezzo da verificare ⚠️) | Treno sulla linea Conegliano–Vittorio Veneto, oppure autobus extraurbano MOM. In auto circa 60–70 € al mese di carburante. |
+| Viaggio d'istruzione di quinta | variabile, può essere la voce più alta | Un acconto versato alla vecchia scuola potrebbe andare perso. Chiedi subito il rimborso. |
+| Ripetizioni private, solo se i programmi divergono molto | facoltative | Prima usa i corsi di recupero e gli sportelli gratuiti della scuola. |
+| Corsi o certificazioni già pagati alla vecchia scuola (PES/PAV, lingue, ICDL) | rischio di perderli | Chiedi se puoi completarli lo stesso. |
+
+⚠️ **Da verificare prima di tutto:** che il Galilei abbia una **5ª con articolazione Elettrotecnica**. Se avesse solo Elettronica o Automazione, cambiare articolazione rientrerebbe nei passaggi con esami integrativi (caso B).
+
 ## 2. Effetti sulla maturità 2027
 
 | Aspetto | Cosa sapere | Cosa fare |
