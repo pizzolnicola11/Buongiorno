@@ -20,7 +20,9 @@ Aggiornato al 18 dicembre 2026.
 - Meccanica, Meccatronica ed Energia
 - Grafica e Comunicazione
 
-Oltre all'istituto tecnico, la scuola ha un istituto professionale e un **corso serale**. Verifica l'offerta attuale sul sito ⚠️
+Oltre all'istituto tecnico, la scuola ha un istituto professionale e un **corso serale**.
+
+**Articolazioni di Elettronica ed Elettrotecnica (verificato il 18/12/2026):** il sito della scuola ne indica due, **Elettronica** ed **Elettrotecnica**. Automazione non c'è. L'elenco dei libri di testo 2026/27 dell'istituto tecnico comprende la **classe 5ª AE, articolazione Elettrotecnica**, quindi quest'anno una quinta di Elettrotecnica esiste. Non risulta se ce ne sia più di una.
 
 ---
 
@@ -51,7 +53,7 @@ Oltre all'istituto tecnico, la scuola ha un istituto professionale e un **corso 
 | Ripetizioni private, solo se i programmi divergono molto | facoltative | Prima usa i corsi di recupero e gli sportelli gratuiti della scuola. |
 | Corsi o certificazioni già pagati alla vecchia scuola (PES/PAV, lingue, ICDL) | rischio di perderli | Chiedi se puoi completarli lo stesso. |
 
-⚠️ **Da verificare prima di tutto:** che il Galilei abbia una **5ª con articolazione Elettrotecnica**. Se avesse solo Elettronica o Automazione, cambiare articolazione rientrerebbe nei passaggi con esami integrativi (caso B).
+✅ **Articolazione verificata:** al Galilei c'è la **5ª AE, articolazione Elettrotecnica**, come risulta dall'elenco dei libri di testo 2026/27. Il trasferimento rientra quindi nel caso A, cioè stesso indirizzo e stessa articolazione. Resta da confermare con la segreteria che ci sia posto.
 
 ## 2. Effetti sulla maturità 2027
 
