@@ -118,6 +118,15 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
 .hb{display:grid;grid-template-columns:5.6em minmax(0,1fr) 2.8em;gap:8px;align-items:center;margin:4px 0}
 .hb i{display:block;height:13px;border-radius:4px;background:var(--cell2);width:var(--w)}
 .hb b{text-align:right}
+.teo{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.teo li{padding-left:12px;border-left:3px solid var(--cell2);line-height:1.5}
+.teo li>b:first-child{display:block;font-size:17px}
+.flow p{margin:0 0 4px}
+.use{margin:6px 0 0;color:var(--mut);font-size:15.5px}
+.how{margin:2px 0 6px;font-size:15.5px;color:var(--mut)}.how b{color:var(--ink)}
+.jump{background:none;border:0;padding:4px 0;min-height:40px;color:var(--cell2);font-weight:700;text-decoration:underline;margin:-6px 0 10px}
+.rgt,#ex4{scroll-margin-top:84px}
+@media(min-width:980px){.cols .jump{display:none}}
 .foot{padding-bottom:48px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--mut);font-size:14.5px}
 .foot p{margin:0;max-width:60ch}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -169,16 +178,29 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
  <span class="eyebrow">Parte 1 · come l’es. 1</span>
  <h2>Potenza convenzionale di un impianto</h2>
  <p class="lead">Un impianto trifase con motori, forni e prese: trovi P<sub>c</sub> di ogni gruppo, poi il totale e la corrente I<sub>b</sub>.</p>
+ <button class="jump" type="button" data-j="go1">Vai agli esercizi ↓</button>
  <div class="cols">
   <div class="lft">
    <div class="card">
-    <h3>Schema</h3>
+    <h3>La teoria in breve</h3>
+    <ul class="teo">
+     <li><b>Potenza convenzionale P<sub>c</sub></b>La potenza che l’impianto assorbe nell’uso normale: serve a scegliere cavi e protezioni. Non è la somma delle potenze di targa, perché i carichi non lavorano tutti insieme e al massimo.</li>
+     <li><b>K<sub>u</sub>, fattore di utilizzazione</b>Quanta parte della sua potenza usa un carico. Un motore che lavora al 75% ha K<sub>u</sub> = 0,75.</li>
+     <li><b>K<sub>c</sub>, fattore di contemporaneità</b>Quanti carichi uguali funzionano nello stesso momento. Più carichi ci sono, più K<sub>c</sub> è basso.</li>
+     <li><b>Rendimento η</b>La potenza di targa di un motore è quella meccanica che dà all’albero (resa). Dalla rete assorbe di più, perché una parte si perde in calore: P<sub>ass</sub> = P<sub>resa</sub>/η.</li>
+     <li><b>Prese e K<sub>p</sub></b>Non sai cosa verrà collegato: parti dalla potenza massima della presa P<sub>M</sub> e usi un solo coefficiente K<sub>p</sub> (= K<sub>u</sub>·K<sub>c</sub>).</li>
+     <li><b>Corrente attiva e reattiva</b>Con cosφ &lt; 1 la corrente ha una parte attiva (I·cosφ, fa il lavoro) e una reattiva (I·senφ, serve ai campi magnetici dei motori). I forni hanno solo la parte attiva. Per questo le correnti di carichi diversi si sommano per parti, poi si usa Pitagora.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Come si svolge</h3>
     <ol class="flow">
-     <li><b class="t">Motori</b><div class="f">P<sub>ass</sub> = P<sub>resa</sub> / η</div><div class="f">P<sub>c</sub> = N · P<sub>ass</sub> · K<sub>u</sub> · K<sub>c</sub></div><small>K<sub>u</sub> e K<sub>c</sub> dalla tabella qui sotto.</small></li>
-     <li><b class="t">Forni a resistenza</b><div class="f">P<sub>c</sub> = N · P &nbsp;(K<sub>u</sub> = K<sub>c</sub> = 1, cosφ = 1)</div></li>
-     <li><b class="t">Prese</b><div class="f">P<sub>M</sub> = √3 · V · I<sub>n</sub> · 0,8 &nbsp;(trifase)</div><div class="f">P<sub>M</sub> = V · I<sub>n</sub> · 0,9 &nbsp;(monofase)</div><div class="f">P<sub>c</sub> = N · P<sub>M</sub> · K<sub>p</sub></div></li>
-     <li><b class="t">Totale</b><div class="f">P<sub>c impianto</sub> = somma delle P<sub>c</sub></div></li>
-     <li><b class="t">Correnti</b><div class="f">I = P<sub>c</sub> / (√3 · V · cosφ)</div><div class="f">I<sub>r</sub> = I · cosφ &nbsp;·&nbsp; I<sub>x</sub> = I · senφ</div><div class="f">I<sub>b</sub> = √(ΣI<sub>r</sub>² + ΣI<sub>x</sub>²) &nbsp;·&nbsp; cosφ = ΣI<sub>r</sub> / I<sub>b</sub></div></li>
+     <li><b class="t">Fai la lista dei carichi</b><p>Dal testo scrivi i gruppi (motori, forni, prese) con numero N, potenza, η e cosφ. Lavora un gruppo alla volta.</p></li>
+     <li><b class="t">Motori</b><p>La potenza di targa è quella resa: dividi per η. Poi cerca K<sub>u</sub> e K<sub>c</sub> in tabella, in base alla potenza del motore e a quanti sono.</p><div class="f">P<sub>ass</sub> = P<sub>resa</sub> / η</div><div class="f">P<sub>c</sub> = N · P<sub>ass</sub> · K<sub>u</sub> · K<sub>c</sub></div></li>
+     <li><b class="t">Forni a resistenza</b><p>Lavorano sempre al massimo: K<sub>u</sub> = K<sub>c</sub> = 1, e cosφ = 1.</p><div class="f">P<sub>c</sub> = N · P</div></li>
+     <li><b class="t">Prese</b><p>Calcola la potenza massima di una presa con la sua corrente (es. 16 A), poi moltiplica per il numero di prese e per K<sub>p</sub>.</p><div class="f">P<sub>M</sub> = √3 · V · I<sub>n</sub> · 0,8 &nbsp;(trifase)</div><div class="f">P<sub>M</sub> = V · I<sub>n</sub> · 0,9 &nbsp;(monofase)</div><div class="f">P<sub>c</sub> = N · P<sub>M</sub> · K<sub>p</sub></div></li>
+     <li><b class="t">Totale</b><p>Somma le P<sub>c</sub> dei gruppi: è la potenza convenzionale dell’impianto.</p></li>
+     <li><b class="t">Correnti</b><p>Per ogni gruppo trova la corrente (P<sub>c</sub> in watt) e dividila in attiva e reattiva. Somma le attive tra loro e le reattive tra loro, poi fai Pitagora.</p><div class="f">I = P<sub>c</sub> / (√3 · V · cosφ)</div><div class="f">I<sub>r</sub> = I · cosφ &nbsp;·&nbsp; I<sub>x</sub> = I · senφ</div><div class="f">I<sub>b</sub> = √(ΣI<sub>r</sub>² + ΣI<sub>x</sub>²) &nbsp;·&nbsp; cosφ = ΣI<sub>r</sub> / I<sub>b</sub></div></li>
     </ol>
    </div>
    <div class="card">
@@ -199,15 +221,14 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
     <h3>Ricorda</h3>
     <ul class="tips">
      <li>η va sotto: P<sub>ass</sub> è sempre più grande di P<sub>resa</sub>.</li>
-     <li>Forni: cosφ = 1, quindi corrente solo attiva (I<sub>x</sub> = 0).</li>
      <li>Per la corrente usa i watt: kW × 1000.</li>
-     <li>cosφ diversi: non sommare le correnti, somma attive con attive e reattive con reattive.</li>
      <li>senφ = √(1 − cos²φ); con cosφ = 0,8, senφ = 0,6.</li>
+     <li>Errore tipico: sommare direttamente le correnti di motori, forni e prese.</li>
     </ul>
    </div>
    <div id="exm1" class="exl"></div>
   </div>
-  <div class="rgt"><h3 class="h3">Completa</h3><div id="ex1" class="exl"></div></div>
+  <div class="rgt" id="go1"><h3 class="h3">Completa</h3><p class="use">Scrivi i numeri o scegli dal menu, poi premi <b>Controlla</b>. Puoi controllare anche a metà: le caselle vuote non contano. Se sbagli, compare un suggerimento in arancione.</p><div id="ex1" class="exl"></div></div>
  </div>
 </section>
 
@@ -216,29 +237,40 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
  <span class="eyebrow">Parte 2 · esercizio con il grafico</span>
  <h2>Diagramma di carico, energia e I<sub>b</sub></h2>
  <p class="lead">Dal grafico a gradini leggi valori e tempi; poi trovi energia, correnti e corrente termicamente equivalente.</p>
+ <button class="jump" type="button" data-j="go2">Vai agli esercizi ↓</button>
  <div class="cols">
   <div class="lft">
    <div class="card">
-    <h3>Schema</h3>
+    <h3>La teoria in breve</h3>
+    <ul class="teo">
+     <li><b>Diagramma di carico</b>Mostra come cambia la potenza (o la corrente) di un carico nel tempo: tempo in ascissa, potenza in ordinata. A gradini: in ogni tratto il valore resta costante.</li>
+     <li><b>Energia = area</b>Energia = potenza × tempo, cioè l’area di ogni rettangolo. kW × h = kWh, quella che si paga in bolletta.</li>
+     <li><b>Effetto Joule</b>La corrente scalda il cavo con potenza R·I². Conta il quadrato della corrente: un picco scalda molto più di quanto dica la media.</li>
+     <li><b>Corrente termicamente equivalente I<sub>b</sub></b>La corrente costante che, in tutto il ciclo, scalderebbe il cavo come il carico reale. Si usa per scegliere il cavo.</li>
+     <li><b>Q fissa e cosφ</b>Se la potenza reattiva Q non cambia, quando P scende il cosφ peggiora: la corrente cala poco.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Come si svolge</h3>
     <ol class="flow">
-     <li><b class="t">Leggi il grafico</b><small>Per ogni gradino: altezza (P o I) e larghezza (tempo). T = durata di tutto il ciclo.</small></li>
-     <li><b class="t">Energia = area</b><div class="f">E = P<sub>1</sub>·t<sub>1</sub> + P<sub>2</sub>·t<sub>2</sub> + … &nbsp;[kWh]</div></li>
-     <li><b class="t">Se hai P e Q fissa</b><div class="f">cosφ = P / √(P² + Q²)</div><div class="f">I = P / (√3 · V · cosφ)</div></li>
-     <li><b class="t">Corrente termicamente equivalente</b><div class="f">I<sub>b</sub> = √[(I<sub>1</sub>²·t<sub>1</sub> + I<sub>2</sub>²·t<sub>2</sub> + I<sub>3</sub>²·t<sub>3</sub>) / T]</div><small>È la corrente costante che scalda il cavo come il carico reale.</small></li>
+     <li><b class="t">Leggi il grafico</b><p>Per ogni gradino scrivi l’altezza (P o I) e la durata. La durata è la differenza tra due numeri sull’asse: da 2 a 5 → 3. T è l’ultimo numero.</p></li>
+     <li><b class="t">Energia (se la chiede)</b><p>Area di ogni rettangolo, poi somma.</p><div class="f">E = P<sub>1</sub>·t<sub>1</sub> + P<sub>2</sub>·t<sub>2</sub> + … &nbsp;[kWh]</div></li>
+     <li><b class="t">Correnti (se il grafico è in kW)</b><p>Per ogni gradino trova il cosφ e la corrente, con P in watt. Se il grafico è già in ampere, salta questo passo.</p><div class="f">cosφ = P / √(P² + Q²)</div><div class="f">I = P / (√3 · V · cosφ)</div></li>
+     <li><b class="t">Corrente I<sub>b</sub></b><p>Per ogni gradino fai I²·t, somma, dividi per T e fai la radice.</p><div class="f">I<sub>b</sub> = √[(I<sub>1</sub>²·t<sub>1</sub> + I<sub>2</sub>²·t<sub>2</sub> + I<sub>3</sub>²·t<sub>3</sub>) / T]</div></li>
+     <li><b class="t">Controlla il risultato</b><p>I<sub>b</sub> deve stare tra la corrente più bassa e la più alta, e venire un po’ più della media.</p></li>
     </ol>
    </div>
    <div class="card">
     <h3>Ricorda</h3>
     <ul class="tips">
-     <li>Tempi tutti nella stessa unità (tutto in min, o in s, o in h).</li>
-     <li>Ordine: quadrato → × tempo → somma → ÷ T → radice.</li>
-     <li>I<sub>b</sub> viene più grande della media semplice.</li>
-     <li>Q fissa e P piccola: cosφ basso e corrente ancora alta.</li>
+     <li>Tempi tutti nella stessa unità: non mescolare minuti e secondi.</li>
+     <li>Ordine dei conti: quadrato → × tempo → somma → ÷ T → radice.</li>
+     <li>Errore tipico: fare la media semplice al posto di I<sub>b</sub>.</li>
     </ul>
    </div>
    <div id="exm2" class="exl"></div>
   </div>
-  <div class="rgt"><h3 class="h3">Completa</h3><div id="ex2" class="exl"></div></div>
+  <div class="rgt" id="go2"><h3 class="h3">Completa</h3><p class="use">Scrivi i numeri o scegli dal menu, poi premi <b>Controlla</b>. Puoi controllare anche a metà: le caselle vuote non contano. Se sbagli, compare un suggerimento in arancione.</p><div id="ex2" class="exl"></div></div>
  </div>
 </section>
 
@@ -247,15 +279,26 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
  <span class="eyebrow">Parte 3 · potenza con S<sub>sp</sub></span>
  <h2>Potenza convenzionale con la potenza specifica</h2>
  <p class="lead">Metodo veloce: conosci solo tipo di edificio e superficie.</p>
+ <button class="jump" type="button" data-j="go3">Vai agli esercizi ↓</button>
  <div class="cols">
   <div class="lft">
    <div class="card">
-    <h3>Schema</h3>
+    <h3>La teoria in breve</h3>
+    <ul class="teo">
+     <li><b>Potenza apparente S</b>La potenza totale che la rete deve fornire, in VA. Unisce la potenza attiva P (W, fa il lavoro) e quella reattiva Q (var).</li>
+     <li><b>Triangolo delle potenze</b>P = S·cosφ · Q = S·senφ · S = √(P² + Q²). Da S si passa a P moltiplicando per cosφ.</li>
+     <li><b>Potenza specifica S<sub>sp</sub></b>La potenza apparente media che serve per ogni m² di un tipo di edificio (dati statistici). Dove ci sono più macchine e luci per m² è più alta: abitazioni 40, centri commerciali 90 VA/m².</li>
+     <li><b>Metodo veloce e metodo preciso</b>Veloce (S<sub>sp</sub>): quando non conosci i carichi, per una prima stima. Preciso: quando li conosci, sommi le loro P<sub>c</sub> con K<sub>u</sub>, K<sub>c</sub> e K<sub>p</sub>.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Come si svolge</h3>
     <ol class="flow">
-     <li><b class="t">Tipo di edificio → tabella</b><small>Trovi S<sub>sp</sub> in VA/m².</small></li>
-     <li><b class="t">Potenza apparente</b><div class="f">S = S<sub>sp</sub> · A &nbsp;[VA] &nbsp;→ ÷ 1000 = kVA</div></li>
-     <li><b class="t">Potenza convenzionale</b><div class="f">P<sub>c</sub> = S · cosφ</div></li>
-     <li><b class="t">Corrente (se la chiede)</b><div class="f">I = S / (√3 · 400) trifase &nbsp;·&nbsp; I = S / 230 monofase</div></li>
+     <li><b class="t">Trova S<sub>sp</sub></b><p>Dal testo capisci il tipo di edificio e leggi S<sub>sp</sub> nella tabella.</p></li>
+     <li><b class="t">Potenza apparente</b><p>Moltiplica per la superficie. Viene in VA: dividi per 1000 per avere kVA.</p><div class="f">S = S<sub>sp</sub> · A</div></li>
+     <li><b class="t">Potenza convenzionale</b><p>Passa da apparente ad attiva con il cosφ del testo.</p><div class="f">P<sub>c</sub> = S · cosφ</div></li>
+     <li><b class="t">Corrente (se la chiede)</b><p>Usa S in VA.</p><div class="f">I = S / (√3 · 400) trifase &nbsp;·&nbsp; I = S / 230 monofase</div></li>
+     <li><b class="t">Confronto (se lo chiede)</b><p>Rifai il calcolo carico per carico (luci, prese, apparecchi) e confronta: il metodo preciso di solito dà un valore diverso.</p></li>
     </ol>
    </div>
    <div class="card">
@@ -272,14 +315,14 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
    <div class="card">
     <h3>Ricorda</h3>
     <ul class="tips">
-     <li>Si usa quando si sa poco dei carichi: è una stima.</li>
-     <li>VA × cosφ = W (da apparente ad attiva).</li>
-     <li>Metodo preciso: carico per carico con K<sub>u</sub>, K<sub>c</sub>, K<sub>p</sub>. Dà un valore diverso.</li>
+     <li>Unità: VA/m² × m² = VA.</li>
+     <li>cosφ trasforma i VA in W.</li>
+     <li>Errore tipico: dimenticare di moltiplicare per cosφ e dare S al posto di P<sub>c</sub>.</li>
     </ul>
    </div>
    <div id="exm3" class="exl"></div>
   </div>
-  <div class="rgt"><h3 class="h3">Completa</h3><div id="ex3" class="exl"></div></div>
+  <div class="rgt" id="go3"><h3 class="h3">Completa</h3><p class="use">Scrivi i numeri o scegli dal menu, poi premi <b>Controlla</b>. Puoi controllare anche a metà: le caselle vuote non contano. Se sbagli, compare un suggerimento in arancione.</p><div id="ex3" class="exl"></div></div>
  </div>
 </section>
 
@@ -288,13 +331,41 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
  <span class="eyebrow">Parte 4 · domanda aperta</span>
  <h2>Teoria in breve</h2>
  <p class="lead">Per ogni domanda: scaletta, risposta modello e la risposta da completare. Il drogaggio è sicuramente in verifica.</p>
- <div class="card">
-  <h3>Come rispondere</h3>
-  <ol class="flow">
-   <li><b class="t">Definisci</b><small>Una frase con la parola chiave.</small></li>
-   <li><b class="t">Spiega come funziona</b><small>3–4 passaggi in ordine.</small></li>
-   <li><b class="t">Chiudi</b><small>Una formula, un numero tipico o un disegno.</small></li>
-  </ol>
+ <button class="jump" type="button" data-j="ex4">Vai alle domande ↓</button>
+ <div class="tqs">
+  <div class="card">
+   <h3>Come si svolge</h3>
+   <ol class="flow">
+    <li><b class="t">Definisci</b><p>Una frase che dice cos’è, con la parola chiave. Es.: «Drogare il silicio vuol dire aggiungere poche impurità per farlo condurre meglio.»</p></li>
+    <li><b class="t">Spiega come funziona</b><p>3–4 passaggi in ordine, frasi brevi. Usa le parole della scaletta.</p></li>
+    <li><b class="t">Chiudi</b><p>Una formula, un numero tipico o un disegno: giunzione p-n, circuito equivalente, triangolo delle potenze, grafico a gradini.</p></li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3>Le cose principali</h3>
+   <span class="lab">Fotovoltaico</span>
+   <ul class="tips">
+    <li>Radiazione: diretta 70%, assorbita 18%, diffusa 7%, riflessa 5%. AM1 = sole allo zenit.</li>
+    <li>Una cella dà circa 0,6 V a vuoto: le celle si mettono in serie (60 celle ≈ 36 V).</li>
+    <li>Circuito equivalente: generatore di corrente, diodo e R<sub>p</sub> in parallelo, R<sub>s</sub> in serie.</li>
+    <li>STC: 1000 W/m², 25 °C. NOCT: 800 W/m², aria 20 °C, vento 1 m/s.</li>
+    <li>Più luce → più I<sub>sc</sub>. Più caldo → meno V<sub>oc</sub>.</li>
+   </ul>
+   <span class="lab">Semiconduttori</span>
+   <ul class="tips">
+    <li>Silicio: 4 elettroni di valenza. Fosforo (5) → tipo n; boro (3) → tipo p, con la lacuna.</li>
+    <li>Giunzione p-n = diodo. La luce libera elettroni, il campo li separa: n = polo −, p = polo +.</li>
+   </ul>
+   <span class="lab">Impianti</span>
+   <ul class="tips">
+    <li>P<sub>c</sub> = N·P·K<sub>u</sub>·K<sub>c</sub>; prese con K<sub>p</sub>; forni con K = 1 e cosφ = 1.</li>
+    <li>Motore: la potenza di targa è quella resa; P<sub>ass</sub> = P<sub>resa</sub>/η.</li>
+    <li>Correnti con cosφ diversi: si sommano attive con attive e reattive con reattive.</li>
+    <li>Metodo veloce: S = S<sub>sp</sub>·A, P<sub>c</sub> = S·cosφ.</li>
+    <li>Diagramma di carico: area = energia. I<sub>b</sub> = √(ΣI²·t/T).</li>
+    <li>Cavi interrati: I<sub>z</sub> = I<sub>0</sub>·K<sub>1</sub>·K<sub>2</sub>·K<sub>3</sub>·K<sub>4</sub>, deve essere ≥ I<sub>b</sub>.</li>
+   </ul>
+  </div>
  </div>
  <div id="ex4" class="tqs"></div>
 </section>
@@ -304,15 +375,28 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
  <span class="eyebrow">Parte 5 · formule con H e NOCT</span>
  <h2>Temperatura di cella, I<sub>sc</sub> e V<sub>oc</sub></h2>
  <p class="lead">Dati della scheda tecnica (STC) + condizioni reali (T<sub>amb</sub>, H): trovi T<sub>c</sub>, poi I<sub>sc</sub> e V<sub>oc</sub>.</p>
+ <button class="jump" type="button" data-j="go5">Vai agli esercizi ↓</button>
  <div class="cols">
   <div class="lft">
    <div class="card">
-    <h3>Schema</h3>
+    <h3>La teoria in breve</h3>
+    <ul class="teo">
+     <li><b>Irraggiamento H</b>La potenza del sole che arriva su 1 m² (W/m²). Con sole pieno circa 1000 W/m².</li>
+     <li><b>STC</b>Condizioni di laboratorio: 1000 W/m² e cella a 25 °C. I dati della scheda tecnica (V<sub>oc</sub>, I<sub>sc</sub>) valgono solo lì: nella realtà vanno corretti.</li>
+     <li><b>NOCT</b>La temperatura che raggiunge la cella in condizioni normali: 800 W/m², aria a 20 °C, vento 1 m/s. Dice quanto la cella si scalda sopra l’aria.</li>
+     <li><b>Corrente I<sub>sc</sub></b>Segue la luce: metà luce, metà corrente. Con il caldo sale di poco (α).</li>
+     <li><b>Tensione V<sub>oc</sub></b>Scende quando la cella si scalda (β). La luce la cambia poco, perché compare in un logaritmo.</li>
+     <li><b>Costante A</b>Dipende dal numero di celle in serie M e dalla temperatura in kelvin. k è la costante di Boltzmann, q la carica dell’elettrone.</li>
+    </ul>
+   </div>
+   <div class="card">
+    <h3>Come si svolge</h3>
     <ol class="flow">
-     <li><b class="t">Temperatura di cella</b><div class="f">T<sub>c</sub> = T<sub>amb</sub> + H · (NOCT − 20) / 800</div></li>
-     <li><b class="t">Corrente di cortocircuito</b><div class="f">I<sub>sc</sub> = H/1000 · [I<sub>sc,STC</sub> + α · (T<sub>c</sub> − 25)]</div></li>
-     <li><b class="t">Costante A</b><div class="f">A = M · K<sub>A</sub> · k · T<sub>c</sub> / q</div><small>T<sub>c</sub> in kelvin (+ 273). k = 1,38·10⁻²³, q = 1,6·10⁻¹⁹.</small></li>
-     <li><b class="t">Tensione a vuoto</b><div class="f">V<sub>oc</sub> = V<sub>oc,STC</sub> + A · ln(H/1000) − β · (T<sub>c</sub> − 25)</div></li>
+     <li><b class="t">Scrivi i dati</b><p>Dalla scheda (STC): V<sub>oc</sub>, I<sub>sc</sub>, NOCT, α, β, numero di celle M. Dalle condizioni reali: T<sub>amb</sub> e H.</p></li>
+     <li><b class="t">Temperatura di cella</b><p>La cella è più calda dell’aria: di quanto dipende da H e dal NOCT.</p><div class="f">T<sub>c</sub> = T<sub>amb</sub> + H · (NOCT − 20) / 800</div></li>
+     <li><b class="t">Corrente di cortocircuito</b><p>Correggi per la temperatura (α in A: × 0,001), poi scala per la luce con H/1000.</p><div class="f">I<sub>sc</sub> = H/1000 · [I<sub>sc,STC</sub> + α · (T<sub>c</sub> − 25)]</div></li>
+     <li><b class="t">Costante A</b><p>Porta T<sub>c</sub> in kelvin (+ 273). k = 1,38·10⁻²³, q = 1,6·10⁻¹⁹.</p><div class="f">A = M · K<sub>A</sub> · k · T<sub>c</sub> / q</div></li>
+     <li><b class="t">Tensione a vuoto</b><p>Parti dal valore STC, aggiungi l’effetto della luce (negativo se H &lt; 1000) e togli l’effetto del caldo.</p><div class="f">V<sub>oc</sub> = V<sub>oc,STC</sub> + A · ln(H/1000) − β · (T<sub>c</sub> − 25)</div></li>
     </ol>
    </div>
    <div class="card">
@@ -320,11 +404,10 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
     <table>
      <tbody>
       <tr><td>H</td><td>irraggiamento [W/m²]</td></tr>
-      <tr><td>STC</td><td>1000 W/m², cella a 25 °C (dati di targa)</td></tr>
-      <tr><td>NOCT</td><td>T della cella con 800 W/m², aria a 20 °C, vento 1 m/s</td></tr>
       <tr><td>M</td><td>celle in serie</td></tr>
       <tr><td>α</td><td>in mA/°C → × 0,001 per avere A</td></tr>
       <tr><td>β</td><td>in V/°C</td></tr>
+      <tr><td>K<sub>A</sub></td><td>costante data dal testo (1,5 negli esercizi)</td></tr>
      </tbody>
     </table>
    </div>
@@ -332,13 +415,13 @@ details.ans p{margin:6px 0}details.ans ul,details.ans ol{margin:6px 0;padding-le
     <h3>Ricorda</h3>
     <ul class="tips">
      <li>Kelvin solo dentro A.</li>
-     <li>H &lt; 1000 → ln negativo → V<sub>oc</sub> scende un po’.</li>
-     <li>Più luce → più I<sub>sc</sub>. Più caldo → meno V<sub>oc</sub>.</li>
+     <li>Tieni 3 decimali nei passaggi e arrotonda solo alla fine.</li>
+     <li>Controllo: con la cella calda V<sub>oc</sub> viene sotto il valore STC.</li>
     </ul>
    </div>
    <div id="exm5" class="exl"></div>
   </div>
-  <div class="rgt"><h3 class="h3">Completa</h3><div id="ex5" class="exl"></div></div>
+  <div class="rgt" id="go5"><h3 class="h3">Completa</h3><p class="use">Scrivi i numeri o scegli dal menu, poi premi <b>Controlla</b>. Puoi controllare anche a metà: le caselle vuote non contano. Se sbagli, compare un suggerimento in arancione.</p><div id="ex5" class="exl"></div></div>
  </div>
 </section>
 </main>
@@ -579,18 +662,18 @@ const TOP=[
 /* ---------- elenco esercizi ---------- */
 const EX=[],EXI={};
 const ex=(id,s,title,gen,p0,more)=>{const e={id,s,title,gen,p0,words:!p0,...more};EX.push(e);EXI[id]=e};
-ex('w1',1,'Le regole in una riga',w1);
-ex('c1',1,'Impianto completo, come l’es. 1',gPlant,{nm:6,pr:5.5,et:0.85,cs:0.8,nf:1,pf:12,np:3});
-ex('w2',2,'Leggere il grafico',w2);
-ex('c2a',2,'I<sub>b</sub> da un grafico di corrente',gIg,{i:[10,20,5],t:[2,3,5]});
-ex('c2b',2,'Grafico di potenza con Q fissa',gPg,{p:[40,20,30],t:[1,3,2],q:20});
-ex('w3',3,'La tabella e il metodo',w3);
-ex('c3a',3,'P<sub>c</sub> con S<sub>sp</sub>',gS,{t:1,a:600,c:0.9});
-ex('c3b',3,'Appartamento: metodo veloce e preciso',gApp,{a:90,l:800,n10:8,n16:2,sc:1200});
+ex('w1',1,'Le regole in una riga',w1,null,{how:'Scegli dal menu la parola giusta: sono le idee della teoria in breve.'});
+ex('c1',1,'Impianto completo, come l’es. 1',gPlant,{nm:6,pr:5.5,et:0.85,cs:0.8,nf:1,pf:12,np:3},{how:'Un gruppo alla volta: motori, forni, prese. Poi somma le potenze e, a parte, le correnti attive e reattive.'});
+ex('w2',2,'Leggere il grafico',w2,null,{how:'Scegli dal menu la parola giusta: sono le idee della teoria in breve.'});
+ex('c2a',2,'I<sub>b</sub> da un grafico di corrente',gIg,{i:[10,20,5],t:[2,3,5]},{how:'Leggi altezza e durata di ogni gradino (durata = differenza tra due numeri sull’asse). Poi I²·t per ogni gradino, somma, ÷ T, radice.'});
+ex('c2b',2,'Grafico di potenza con Q fissa',gPg,{p:[40,20,30],t:[1,3,2],q:20},{how:'Energia: somma di P·t. Poi per ogni gradino cosφ e corrente. Infine I<sub>b</sub>, con i tempi in ore.'});
+ex('w3',3,'La tabella e il metodo',w3,null,{how:'Scegli dal menu: valori della tabella e idee del metodo.'});
+ex('c3a',3,'P<sub>c</sub> con S<sub>sp</sub>',gS,{t:1,a:600,c:0.9},{how:'Tabella → × superficie → ÷ 1000 → × cosφ.'});
+ex('c3b',3,'Appartamento: metodo veloce e preciso',gApp,{a:90,l:800,n10:8,n16:2,sc:1200},{how:'Veloce: 40 VA/m² × superficie × 0,9. Preciso: luci, prese e scaldacqua uno per uno, poi somma.'});
 TOP.forEach((t,i)=>ex(t.id,4,'',()=>({l:t.l}),null,{top:t,n:i+1}));
-ex('w5',5,'Le formule senza errori',w5);
-ex('c5a',5,'Solo la temperatura di cella',gTc3,{noct:45,c:[[25,1000],[10,600],[30,800]]});
-ex('c5b',5,'Il compito: stesso modulo a 35 °C e 1100 W/m²',gMod,{n:60,voc:36.46,isc:8.55,noct:45,al:5.123,be:0.114,ka:1.5,ta:35,h:1100});
+ex('w5',5,'Le formule senza errori',w5,null,{how:'Scegli dal menu: numeri delle condizioni STC e NOCT e regole delle formule.'});
+ex('c5a',5,'Solo la temperatura di cella',gTc3,{noct:45,c:[[25,1000],[10,600],[30,800]]},{how:'Stessa formula tre volte: cambiano solo T<sub>amb</sub> e H.'});
+ex('c5b',5,'Il compito: stesso modulo a 35 °C e 1100 W/m²',gMod,{n:60,voc:36.46,isc:8.55,noct:45,al:5.123,be:0.114,ka:1.5,ta:35,h:1100},{how:'Segui l’ordine: T<sub>c</sub> → I<sub>sc</sub> → kelvin → A → ln → V<sub>oc</sub>.'});
 
 const EXM={1:[['Es. 1 degli appunti','8 motori, 2 forni, 4 prese',gPlant,{nm:8,pr:7.5,et:0.86,cs:0.74,nf:2,pf:18,np:4},'Negli appunti P<sub>c</sub> = 86,83 kW: cambia solo l’arrotondamento.']],
  2:[['Scheda es. 5','tre gradini con Q = 25 kvar',gPg,{p:[30,36,24],t:[2,3,2],q:25},'']],
@@ -671,7 +754,7 @@ function build(){
   a.className='card ex';a.id='x-'+e.id;
   if(e.top){const t=e.top;
    a.innerHTML=`<div class="exh"><span class="qn">Domanda ${e.n}</span><span class="okb" hidden>✓ fatto</span>${t.badge?`<span class="badge">${t.badge}</span>`:''}</div><h4 class="qq">${t.q}</h4><div class="kws"><span>Scaletta</span>${t.keys.map(k=>`<span class="kw">${k}</span>`).join('')}</div>${t.fig||''}<details class="ans"><summary>Risposta modello</summary><div>${t.ans}</div></details><p class="cz">Completa la risposta</p><div class="exb" id="b-${e.id}"></div>`;
-  }else a.innerHTML=`<div class="exh"><h4>${e.title}</h4><span class="okb" hidden>✓ fatto</span></div><div class="exb" id="b-${e.id}"></div>`;
+  }else a.innerHTML=`<div class="exh"><h4>${e.title}</h4><span class="okb" hidden>✓ fatto</span></div>${e.how?`<p class="how"><b>Come fare:</b> ${e.how}</p>`:''}<div class="exb" id="b-${e.id}"></div>`;
   host.appendChild(a);fill(e)});
 }
 
@@ -691,6 +774,7 @@ function route(){
 
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button[data-a]');if(b){const id=b.dataset.id;({chk:check,sol:solve,new:renew})[b.dataset.a](id);return}
+ const j=ev.target.closest('[data-j]');if(j){document.getElementById(j.dataset.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
  const t=ev.target.closest('.tb a');if(t){const y=$('header').offsetHeight;if(scrollY>y)requestAnimationFrame(()=>scrollTo(0,y))}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('input.bx')){ev.preventDefault();check(ev.target.closest('.exb').id.slice(2))}});
