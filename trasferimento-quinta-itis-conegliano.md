@@ -24,6 +24,19 @@ Oltre all'istituto tecnico, la scuola ha un istituto professionale e un **corso 
 
 ---
 
+### Confronto con l'ITT di Vittorio Veneto (IIS "Città della Vittoria")
+
+| | ITI Galilei, Conegliano | ITT Città della Vittoria, Vittorio Veneto |
+|---|---|---|
+| Codice della scuola | TVTF02601L (fa parte dell'istituto TVIS026004) | TVTF007017 (fa parte dell'istituto TVIS00700P) |
+| Sede | Via G. Galilei 16, Conegliano | Via Cavour 1, Vittorio Veneto |
+| Indirizzi | Elettronica ed Elettrotecnica · Meccanica, Meccatronica ed Energia · Grafica e Comunicazione | Elettronica ed Elettrotecnica · Informatica e Telecomunicazioni |
+| Studenti dell'istituto tecnico | 661 in 30 classi, media 22 (dato al 22/07/2026) | Circa 391 in 19 classi (a.s. 2025/26, 17 classi + 2). Scuola in Chiaro riporta cifre più basse, senza data. |
+| Classi quinte (stima) | Circa 5–6 | Circa 3–4. Nel 2022/23 c'erano almeno la 5A (Elettronica) e la 5B (Informatica). |
+| Corso serale | Sì, all'IPSIA Pittoni | Sì, ITIS serale di Elettronica e Informatica |
+
+**Indirizzo in comune: solo Elettronica ed Elettrotecnica.** Se vieni da quell'indirizzo, il trasferimento rientra nel caso A, purché coincida anche l'articolazione (Elettronica, Elettrotecnica o Automazione). Se vieni da *Informatica e Telecomunicazioni*, al Galilei non risulta lo stesso indirizzo: è il caso B ⚠️
+
 ## 2. Effetti sulla maturità 2027
 
 | Aspetto | Cosa sapere | Cosa fare |
