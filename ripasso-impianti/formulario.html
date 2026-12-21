@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulario impianti e fotovoltaico</title>
+<meta name="claude:search" content="Formulario per la verifica di impianti elettrici e fotovoltaico: potenza convenzionale con Ku, Kc e Kp, potenza assorbita dei motori, prese trifase e monofase, correnti attive e reattive, triangolo delle potenze, diagramma di carico ed energia, corrente termicamente equivalente Ib, potenza specifica Ssp, temperatura di cella con NOCT, Isc e Voc, portata dei cavi interrati, tabelle e conversioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1120);--card:light-dark(#ffffff,#101a2d);--soft:light-dark(#eef2f8,#17233a);
+--ink:light-dark(#0f1726,#e9eef7);--mut:light-dark(#4a5568,#a9b5c8);--line:light-dark(#d6deea,#27365a);
+--cell:#16408f;--cell2:light-dark(#2457b5,#5d8ce3);--cu:light-dark(#b0501a,#f0965a);--cuink:light-dark(#ffffff,#1a0d04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+header{color:#fff;background:
+linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/42px 42px,
+linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/42px 42px,
+linear-gradient(165deg,#1d4ea6,#0d2a62)}
+header .wrap{display:flex;align-items:center;gap:clamp(12px,3vw,32px);padding-top:clamp(16px,3vw,32px);padding-bottom:clamp(16px,3vw,32px)}
+.tx{flex:1}
+h1{font:700 clamp(32px,7vw,52px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+.sub{margin:8px 0 0;color:#d6e2ff;max-width:60ch}
+.mod{width:clamp(80px,20vw,190px);flex:none;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+.chips a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.chips a:hover{border-color:var(--cell2)}
+main{padding-top:18px;padding-bottom:40px}
+.grid{columns:3 340px;column-gap:16px}
+.blk{break-inside:avoid;display:inline-block;width:100%;margin:0 0 16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(14px,2.6vw,22px)}
+.bh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:8px}
+h2{font:700 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+.tag{font-size:13px;font-weight:700;color:var(--cu);text-transform:uppercase;letter-spacing:.05em}
+.fx{padding:9px 0;border-top:1px solid var(--line)}
+.bh+.fx{border-top:0;padding-top:2px}
+.fm{display:inline-block;background:var(--soft);border-radius:8px;padding:6px 11px;font-size:19px;font-weight:600;line-height:1.35}
+.nw{white-space:nowrap}
+.fm.key{background:var(--cell);color:#fff}
+.fx p{margin:5px 0 0;color:var(--mut);font-size:15px;line-height:1.45}
+.fx p b{color:var(--ink)}
+h3{font-size:14px;font-weight:700;color:var(--cell2);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+th{color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.leg{margin:10px 0 0;font-size:14.5px;color:var(--mut)}
+.leg b{color:var(--ink)}
+.key-note{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--mut);font-size:14.5px}
+.key-note span{display:inline-block;background:var(--cell);color:#fff;border-radius:6px;padding:1px 8px;font-weight:600}
+footer{padding-bottom:40px;color:var(--mut);font-size:14px}
+@media print{
+ :root{color-scheme:light}
+ body{font-size:10.5pt;background:#fff;color:#000}
+ header{background:none;color:#000;border-bottom:2px solid #000}
+ header .wrap{padding:0 0 6px}.sub{color:#333}.mod,nav,footer{display:none}
+ main{padding:8px 0 0}.wrap{padding:0;max-width:none}
+ .grid{columns:2;column-gap:10px}
+ .blk{border:1px solid #999;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+ .fm,.fm.key{background:#eee;color:#000;font-size:12pt;padding:2px 6px}
+ .fx{padding:4px 0}.fx p,.leg,td,th{font-size:9pt}
+ h2{font-size:14pt}
+ @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="tx">
+   <h1>Formulario</h1>
+   <p class="sub">Impianti e fotovoltaico: le formule della verifica, con il significato dei simboli e le tabelle.</p>
+  </div>
+  <svg class="mod" viewBox="0 0 220 160" aria-hidden="true">
+   <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f66cf"/><stop offset="1" stop-color="#0f3279"/></linearGradient>
+    <pattern id="cells" x="34" y="60" width="37" height="26" patternUnits="userSpaceOnUse">
+     <rect width="35" height="24" rx="2" fill="url(#cg)"/>
+     <path d="M12 0v24M24 0v24" stroke="#c8d6ef" stroke-width=".8" opacity=".75"/>
+    </pattern>
+   </defs>
+   <circle cx="182" cy="34" r="22" fill="#ffc53d"/>
+   <path d="M182 4v6M203 13l4.5-4.5M210 34h7M161 13l-4.5-4.5M154 34h-7" stroke="#ffc53d" stroke-width="4.5" stroke-linecap="round"/>
+   <path d="M44 154 L196 154 L176 140 L30 140Z" fill="#081c45" opacity=".55"/>
+   <g transform="translate(26 0) skewX(-12)">
+    <rect x="22" y="52" width="164" height="94" rx="6" fill="#dfe6ef"/>
+    <rect x="28" y="58" width="152" height="82" rx="2" fill="#0b2559"/>
+    <rect x="34" y="60" width="146" height="78" fill="url(#cells)"/>
+    <path d="M22 54h164" stroke="#fff" stroke-width="2" opacity=".7"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Argomenti">
+ <div class="wrap chips">
+  <a href="#potenza">Potenza P<sub>c</sub></a>
+  <a href="#correnti">Correnti</a>
+  <a href="#grafico">Grafico e I<sub>b</sub></a>
+  <a href="#ssp">S<sub>sp</sub></a>
+  <a href="#pv">Fotovoltaico</a>
+  <a href="#cavi">Cavi</a>
+  <a href="#tabelle">Tabelle</a>
+  <a href="#unita">Unità</a>
+ </div>
+</nav>
+
+<main class="wrap">
+ <p class="key-note"><span>Blu</span> = formule principali, quelle da sapere a memoria.</p>
+ <div class="grid">
+
+  <section class="blk" id="potenza">
+   <div class="bh"><h2>Potenza convenzionale</h2><span class="tag">Parte 1</span></div>
+   <div class="fx"><div class="fm key">P<sub>ass</sub> = P<sub>resa</sub> / η</div><p>Motore: P<sub>resa</sub> è la potenza di targa (meccanica). η &lt; 1, quindi P<sub>ass</sub> &gt; P<sub>resa</sub>.</p></div>
+   <div class="fx"><div class="fm key">P<sub>c</sub> = N · P · K<sub>u</sub> · K<sub>c</sub></div><p>Gruppo di N carichi uguali. Per i motori P = P<sub>ass</sub>. K<sub>u</sub> e K<sub>c</sub> dalla tabella.</p></div>
+   <div class="fx"><div class="fm">P<sub>c</sub> = N · P</div><p>Forni a resistenza: K<sub>u</sub> = K<sub>c</sub> = 1, cosφ = 1.</p></div>
+   <div class="fx"><div class="fm key">P<sub>M</sub> = √3 · V · I<sub>n</sub> · 0,8</div><p>Potenza massima di una <b>presa trifase</b> (V = 400 V, cosφ = 0,8).</p></div>
+   <div class="fx"><div class="fm">P<sub>M</sub> = V · I<sub>n</sub> · 0,9</div><p>Presa <b>monofase</b> (V = 230 V, cosφ = 0,9).</p></div>
+   <div class="fx"><div class="fm key">P<sub>c</sub> = N · P<sub>M</sub> · K<sub>p</sub></div><p>Gruppo di prese. K<sub>p</sub> = K<sub>u</sub> · K<sub>c</sub>: 0,05–0,2 civili, 0,15–0,4 trifase.</p></div>
+   <div class="fx"><div class="fm">P<sub>c,tot</sub> = P<sub>c,motori</sub> + P<sub>c,forni</sub> <span class="nw">+ P<sub>c,prese</sub></span></div><p>Le potenze attive si sommano sempre direttamente.</p></div>
+   <div class="fx"><div class="fm">n = 60 · f / p</div><p>Velocità di sincronismo [giri/min], p = coppie polari. 4 poli a 50 Hz → 1500 giri/min.</p></div>
+  </section>
+
+  <section class="blk" id="correnti">
+   <div class="bh"><h2>Correnti e cosφ</h2><span class="tag">Parti 1 e 2</span></div>
+   <div class="fx"><div class="fm key">I = P / (√3 · V · cosφ)</div><p><b>Trifase</b>, P in W, V = 400 V. Equivale a I = S / (√3 · V).</p></div>
+   <div class="fx"><div class="fm">I = P / (V · cosφ)</div><p><b>Monofase</b>, V = 230 V. Equivale a I = S / V.</p></div>
+   <div class="fx"><div class="fm key">I<sub>r</sub> = I · cosφ &nbsp; I<sub>x</sub> = I · senφ</div><p>Componente attiva e reattiva. Forni: I<sub>x</sub> = 0.</p></div>
+   <div class="fx"><div class="fm">senφ = √(1 − cos²φ)</div><p>cosφ 0,8 → senφ 0,6.</p></div>
+   <div class="fx"><div class="fm key">I<sub>b</sub> = √[(ΣI<sub>r</sub>)² + (ΣI<sub>x</sub>)²]</div><p>Corrente totale di carichi con cosφ diversi: somma a parte attive e reattive.</p></div>
+   <div class="fx"><div class="fm">cosφ<sub>tot</sub> = ΣI<sub>r</sub> / I<sub>b</sub></div><p>cosφ di tutto l’impianto.</p></div>
+   <h3>Triangolo delle potenze</h3>
+   <div class="fx"><div class="fm">P = S · cosφ &nbsp; Q = S · senφ</div><p>P [W] attiva, Q [var] reattiva, S [VA] apparente.</p></div>
+   <div class="fx"><div class="fm">S = √(P² + Q²)</div></div>
+   <div class="fx"><div class="fm key">cosφ = P / √(P² + Q²)</div><p>Per trovare il cosφ quando conosci P e Q (scheda es. 4 e 5).</p></div>
+  </section>
+
+  <section class="blk" id="grafico">
+   <div class="bh"><h2>Diagramma di carico e I<sub>b</sub></h2><span class="tag">Parte 2</span></div>
+   <div class="fx"><div class="fm key">E = P<sub>1</sub>·t<sub>1</sub> + P<sub>2</sub>·t<sub>2</sub> + …</div><p>Energia = area sotto il grafico. kW · h = kWh.</p></div>
+   <div class="fx"><div class="fm key">I<sub>b</sub> = √[(I<sub>1</sub>²·t<sub>1</sub> + I<sub>2</sub>²·t<sub>2</sub> + I<sub>3</sub>²·t<sub>3</sub>) / T]</div><p>Corrente termicamente equivalente. T = t<sub>1</sub> + t<sub>2</sub> + t<sub>3</sub>; tempi tutti nella stessa unità.</p></div>
+   <div class="fx"><div class="fm">R · I<sub>b</sub>² · T = R · (I<sub>1</sub>²·t<sub>1</sub> + I<sub>2</sub>²·t<sub>2</sub> + …)</div><p>Da dove viene: stessa energia per effetto Joule. R si semplifica.</p></div>
+   <p class="leg">Se il grafico è in kW: per ogni gradino cosφ = P/√(P² + Q²), poi I = P/(√3 · V · cosφ), poi I<sub>b</sub>.</p>
+  </section>
+
+  <section class="blk" id="ssp">
+   <div class="bh"><h2>Potenza specifica S<sub>sp</sub></h2><span class="tag">Parte 3</span></div>
+   <div class="fx"><div class="fm key">S = S<sub>sp</sub> · A</div><p>S<sub>sp</sub> [VA/m²] dalla tabella, A [m²] → S [VA]. ÷ 1000 = kVA.</p></div>
+   <div class="fx"><div class="fm key">P<sub>c</sub> = S · cosφ</div><p>Metodo veloce, quando si sa poco dei carichi.</p></div>
+   <table>
+    <thead><tr><th>Edificio</th><th class="n">S<sub>sp</sub> [VA/m²]</th></tr></thead>
+    <tbody>
+     <tr><td>Abitazioni</td><td class="n">40</td></tr><tr><td>Scuole</td><td class="n">50</td></tr><tr><td>Ospedali</td><td class="n">60</td></tr>
+     <tr><td>Uffici</td><td class="n">70</td></tr><tr><td>Falegnamerie</td><td class="n">70</td></tr><tr><td>Alberghi</td><td class="n">80</td></tr>
+     <tr><td>Officine</td><td class="n">80</td></tr><tr><td>Centri commerciali</td><td class="n">90</td></tr>
+    </tbody>
+   </table>
+  </section>
+
+  <section class="blk" id="pv">
+   <div class="bh"><h2>Fotovoltaico: H e NOCT</h2><span class="tag">Parte 5</span></div>
+   <div class="fx"><div class="fm key">T<sub>c</sub> = T<sub>amb</sub> + H · (NOCT − 20) / 800</div><p>Temperatura di cella [°C]. H = irraggiamento [W/m²].</p></div>
+   <div class="fx"><div class="fm key">I<sub>sc</sub> = H/1000 · [I<sub>sc,STC</sub> <span class="nw">+ α · (T<sub>c</sub> − 25)]</span></div><p>Corrente di cortocircuito. α in mA/°C → × 0,001.</p></div>
+   <div class="fx"><div class="fm key">A = M · K<sub>A</sub> · k · T<sub>c</sub> / q</div><p>M = celle in serie; T<sub>c</sub> in <b>kelvin</b> (°C + 273).</p></div>
+   <div class="fx"><div class="fm key">V<sub>oc</sub> = V<sub>oc,STC</sub> <span class="nw">+ A · ln(H/1000)</span> <span class="nw">− β · (T<sub>c</sub> − 25)</span></div><p>Tensione a vuoto. β in V/°C.</p></div>
+   <div class="fx"><div class="fm">I = I<sub>pv</sub> − I<sub>d</sub> − I<sub>p</sub></div><p>Circuito equivalente: corrente che arriva al carico.</p></div>
+   <table>
+    <tbody>
+     <tr><td>k (Boltzmann)</td><td class="n">1,38 · 10⁻²³ J/K</td></tr>
+     <tr><td>q (carica elettrone)</td><td class="n">1,6 · 10⁻¹⁹ C</td></tr>
+     <tr><td>STC</td><td class="n">1000 W/m², cella 25 °C</td></tr>
+     <tr><td>NOCT</td><td class="n">800 W/m², aria 20 °C, 1 m/s</td></tr>
+    </tbody>
+   </table>
+  </section>
+
+  <section class="blk" id="cavi">
+   <div class="bh"><h2>Cavi interrati</h2><span class="tag">Scheda</span></div>
+   <div class="fx"><div class="fm key">I<sub>z</sub> = I<sub>0</sub> · K<sub>1</sub> · K<sub>2</sub> · K<sub>3</sub> · K<sub>4</sub></div><p>Portata del cavo. I<sub>0</sub> dalla tabella (sezione, PVC o EPR).</p></div>
+   <div class="fx"><div class="fm key">I<sub>b</sub> ≤ I<sub>z</sub></div><p>Verifica. Se non va: sezione maggiore o EPR al posto del PVC.</p></div>
+   <table>
+    <thead><tr><th>Fattore</th><th class="n">K = 1 con</th></tr></thead>
+    <tbody>
+     <tr><td>K<sub>1</sub> temperatura terreno</td><td class="n">20 °C</td></tr>
+     <tr><td>K<sub>2</sub> circuiti vicini</td><td class="n">nessuno</td></tr>
+     <tr><td>K<sub>3</sub> profondità</td><td class="n">0,8 m</td></tr>
+     <tr><td>K<sub>4</sub> resistività termica</td><td class="n">1,5 K·m/W</td></tr>
+    </tbody>
+   </table>
+   <p class="leg">Dagli esercizi: 15 °C → 1,05 · 2 circuiti a 0,25 m → 0,90 · 1 m → 0,98 · 0,5 m → 1,02 · 2 K·m/W → 0,90.</p>
+  </section>
+
+  <section class="blk" id="tabelle">
+   <div class="bh"><h2>Tabella K<sub>u</sub> e K<sub>c</sub></h2><span class="tag">Parte 1</span></div>
+   <table>
+    <thead><tr><th>Carico</th><th class="n">K<sub>u</sub></th><th class="n">K<sub>c</sub></th></tr></thead>
+    <tbody>
+     <tr><td>Motori fino a 2 kW</td><td class="n">0,7</td><td class="n">0,6 (≤ 10)<br>0,5 (≤ 20)</td></tr>
+     <tr><td>Motori da 2 a 10 kW</td><td class="n">0,75</td><td class="n">0,7 (≤ 10)<br>0,45 (≤ 50)</td></tr>
+     <tr><td>Motori oltre 10 kW</td><td class="n">0,8</td><td class="n">0,8 (≤ 5)</td></tr>
+     <tr><td>Forni</td><td class="n">1</td><td class="n">1</td></tr>
+     <tr><td>Lampade</td><td class="n">1</td><td class="n">0,8</td></tr>
+    </tbody>
+   </table>
+   <p class="leg">Tra parentesi: fino a quanti motori.</p>
+   <h3>cosφ da usare</h3>
+   <table>
+    <tbody>
+     <tr><td>Prese trifase</td><td class="n">0,8</td></tr>
+     <tr><td>Prese monofase</td><td class="n">0,9</td></tr>
+     <tr><td>Forni a resistenza</td><td class="n">1</td></tr>
+     <tr><td>Motori</td><td class="n">dato dal testo</td></tr>
+    </tbody>
+   </table>
+  </section>
+
+  <section class="blk" id="unita">
+   <div class="bh"><h2>Unità e conversioni</h2></div>
+   <table>
+    <tbody>
+     <tr><td>kW → W</td><td class="n">× 1000</td></tr>
+     <tr><td>VA → kVA</td><td class="n">÷ 1000</td></tr>
+     <tr><td>°C → K</td><td class="n">+ 273</td></tr>
+     <tr><td>mA → A</td><td class="n">× 0,001</td></tr>
+     <tr><td>min → s</td><td class="n">× 60</td></tr>
+     <tr><td>√3 · 400</td><td class="n">≈ 692,8</td></tr>
+     <tr><td>kW · h</td><td class="n">= kWh (energia)</td></tr>
+    </tbody>
+   </table>
+  </section>
+
+ </div>
+</main>
+<footer class="wrap">Formule prese dagli appunti e dalla scheda di esercizi.</footer>
+</body>
+</html>
