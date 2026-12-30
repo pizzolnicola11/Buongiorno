@@ -1,0 +1,22 @@
+{
+  "name": "pizzalonga-loyalty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tessera fedeltà Pizzalonga: 10 pizze, una margherita in omaggio. Web app, account host e Apple Wallet.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "host": "node --disable-warning=ExperimentalWarning scripts/host.js",
+    "assets": "node scripts/make-assets.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "jsqr": "^1.4.0",
+    "passkit-generator": "^3.7.2",
+    "qrcode": "^1.5.4"
+  }
+}

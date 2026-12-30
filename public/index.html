@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzalonga, la tessera fedeltà</title>
+<meta name="theme-color" content="#12523A">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="description" content="Dieci pizze, una margherita in regalo. Crea la tua tessera Pizzalonga.">
+</head>
+<body class="join">
+<header class="join-hero">
+  <span class="wordmark">Pizzalonga</span>
+  <div id="pizza"></div>
+  <div class="wrap">
+    <h1>Ogni dieci pizze, una margherita la offriamo noi</h1>
+    <p>Un timbro per ogni pizza, direttamente sul telefono.</p>
+  </div>
+</header>
+<main class="join-form">
+  <div class="wrap">
+    <p id="mine" hidden><a class="button main" style="width:100%">Apri la mia tessera</a></p>
+    <form id="join">
+      <label>Nome<input name="name" autocomplete="name" required minlength="2" maxlength="60"></label>
+      <label>Telefono<input name="phone" type="tel" autocomplete="tel" required></label>
+      <p class="error" role="alert"></p>
+      <button class="main">Crea la mia tessera</button>
+      <p class="muted small">Usiamo nome e telefono solo per gestire la tessera. Per cancellarla basta chiederlo in cassa.</p>
+    </form>
+  </div>
+</main>
+<script type="module" src="/index.js"></script>
+</body>
+</html>

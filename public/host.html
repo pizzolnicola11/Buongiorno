@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizzalonga host</title>
+<meta name="theme-color" content="#12523A">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pizzalonga host">
+<meta name="robots" content="noindex">
+</head>
+<body class="host">
+<header class="host-top"><div class="wrap"><a class="wordmark" href="#/">Pizzalonga</a><span>Host</span></div></header>
+<main class="wrap" id="view"></main>
+<nav class="tabs" hidden aria-label="Sezioni">
+  <a href="#/">Timbra</a><a href="#/clienti">Clienti</a><a href="#/movimenti">Movimenti</a><a href="#/account">Account</a>
+</nav>
+<div class="toast" role="status" hidden></div>
+<dialog id="confirm"><form method="dialog"><div><h2></h2><p></p></div>
+  <div class="row"><button class="grow" value="no">Indietro</button><button class="grow danger" value="yes"></button></div></form></dialog>
+<script type="module" src="/host.js"></script>
+</body>
+</html>
